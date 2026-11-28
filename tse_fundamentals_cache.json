@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_updated": "2026-11-22 07:56:34",
+    "last_updated": "2026-11-29 08:30:57",
     "total_tickers": 1327,
     "version": "1.0"
   },
@@ -24,7 +24,7 @@
       "eps_growth": null,
       "sector": "Consumer Cyclical",
       "industry": "Residential Construction",
-      "market_cap": 66382880768.0
+      "market_cap": 66440859648.0
     },
     "1414.T": {
       "ticker": "1414.T",
@@ -45,7 +45,7 @@
       "eps_growth": -16.900000000000002,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 243145637888.0
+      "market_cap": 244649623552.0
     },
     "1301.T": {
       "ticker": "1301.T",
@@ -66,7 +66,7 @@
       "eps_growth": -8.4,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 53854883840.0
+      "market_cap": 53676556288.0
     },
     "1332.T": {
       "ticker": "1332.T",
@@ -87,7 +87,7 @@
       "eps_growth": -21.4,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 335084519424.0
+      "market_cap": 330837196800.0
     },
     "1375.T": {
       "ticker": "1375.T",
@@ -108,7 +108,7 @@
       "eps_growth": 85.2,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 45769437184.0
+      "market_cap": 46128570368.0
     },
     "1605.T": {
       "ticker": "1605.T",
@@ -129,7 +129,7 @@
       "eps_growth": 113.3,
       "sector": "Energy",
       "industry": "Oil & Gas E&P",
-      "market_cap": 3773412409344.0
+      "market_cap": 3840631898112.0
     },
     "1720.T": {
       "ticker": "1720.T",
@@ -150,7 +150,7 @@
       "eps_growth": -28.199999999999996,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 118996279296.0
+      "market_cap": 122824572928.0
     },
     "1417.T": {
       "ticker": "1417.T",
@@ -171,7 +171,7 @@
       "eps_growth": 9.5,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 282154598400.0
+      "market_cap": 294085197824.0
     },
     "1662.T": {
       "ticker": "1662.T",
@@ -192,7 +192,7 @@
       "eps_growth": 143.1,
       "sector": "Energy",
       "industry": "Oil & Gas E&P",
-      "market_cap": 375601102848.0
+      "market_cap": 390707085312.0
     },
     "1518.T": {
       "ticker": "1518.T",
@@ -213,7 +213,7 @@
       "eps_growth": -8.799999999999999,
       "sector": "Industrials",
       "industry": "Conglomerates",
-      "market_cap": 78635139072.0
+      "market_cap": 85156831232.0
     },
     "1377.T": {
       "ticker": "1377.T",
@@ -234,7 +234,7 @@
       "eps_growth": -37.0,
       "sector": "Consumer Defensive",
       "industry": "Farm Products",
-      "market_cap": 173719535616.0
+      "market_cap": 176016310272.0
     },
     "1663.T": {
       "ticker": "1663.T",
@@ -255,7 +255,7 @@
       "eps_growth": 18.6,
       "sector": "Utilities",
       "industry": "Utilities - Regulated Gas",
-      "market_cap": 89855590400.0
+      "market_cap": 100059168768.0
     },
     "1515.T": {
       "ticker": "1515.T",
@@ -276,7 +276,7 @@
       "eps_growth": -13.200000000000001,
       "sector": "Basic Materials",
       "industry": "Copper",
-      "market_cap": 159091507200.0
+      "market_cap": 183690149888.0
     },
     "1721.T": {
       "ticker": "1721.T",
@@ -297,7 +297,7 @@
       "eps_growth": 29.9,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 584719532032.0
+      "market_cap": 615193837568.0
     },
     "1762.T": {
       "ticker": "1762.T",
@@ -318,7 +318,7 @@
       "eps_growth": 32.5,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 148674854912.0
+      "market_cap": 160513130496.0
     },
     "1429.T": {
       "ticker": "1429.T",
@@ -339,7 +339,7 @@
       "eps_growth": 13.5,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 23765891072.0
+      "market_cap": 23572934656.0
     },
     "1719.T": {
       "ticker": "1719.T",
@@ -360,7 +360,7 @@
       "eps_growth": 118.0,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 271030108160.0
+      "market_cap": 279428661248.0
     },
     "1433.T": {
       "ticker": "1433.T",
@@ -381,7 +381,7 @@
       "eps_growth": null,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 9731987456.0
+      "market_cap": 9944902656.0
     },
     "1379.T": {
       "ticker": "1379.T",
@@ -402,7 +402,7 @@
       "eps_growth": null,
       "sector": "Consumer Defensive",
       "industry": "Farm Products",
-      "market_cap": 67481726976.0
+      "market_cap": 69051801600.0
     },
     "1766.T": {
       "ticker": "1766.T",
@@ -423,7 +423,7 @@
       "eps_growth": -8.6,
       "sector": "Real Estate",
       "industry": "Real Estate Services",
-      "market_cap": 149973286912.0
+      "market_cap": 150417326080.0
     },
     "1333.T": {
       "ticker": "1333.T",
@@ -444,7 +444,7 @@
       "eps_growth": -39.800000000000004,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 176900145152.0
+      "market_cap": 176000647168.0
     },
     "1786.T": {
       "ticker": "1786.T",
@@ -465,7 +465,7 @@
       "eps_growth": -36.5,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 40461729792.0
+      "market_cap": 40848306176.0
     },
     "1780.T": {
       "ticker": "1780.T",
@@ -486,7 +486,7 @@
       "eps_growth": -8.6,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 27169484800.0
+      "market_cap": 27404482560.0
     },
     "1773.T": {
       "ticker": "1773.T",
@@ -528,7 +528,7 @@
       "eps_growth": -19.400000000000002,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 2026872504320.0
+      "market_cap": 2122710122496.0
     },
     "1833.T": {
       "ticker": "1833.T",
@@ -549,7 +549,7 @@
       "eps_growth": -37.8,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 184554913792.0
+      "market_cap": 188863578112.0
     },
     "1803.T": {
       "ticker": "1803.T",
@@ -570,7 +570,7 @@
       "eps_growth": 50.5,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 1383334019072.0
+      "market_cap": 1438492524544.0
     },
     "1808.T": {
       "ticker": "1808.T",
@@ -591,7 +591,7 @@
       "eps_growth": 26.200000000000003,
       "sector": "Consumer Cyclical",
       "industry": "Residential Construction",
-      "market_cap": 666327252992.0
+      "market_cap": 674671230976.0
     },
     "1802.T": {
       "ticker": "1802.T",
@@ -612,7 +612,7 @@
       "eps_growth": -3.5000000000000004,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 2191511257088.0
+      "market_cap": 2268286156800.0
     },
     "1813.T": {
       "ticker": "1813.T",
@@ -633,7 +633,7 @@
       "eps_growth": 104.4,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 36912775168.0
+      "market_cap": 38655373312.0
     },
     "1814.T": {
       "ticker": "1814.T",
@@ -654,7 +654,7 @@
       "eps_growth": 44.4,
       "sector": "Real Estate",
       "industry": "Real Estate - Development",
-      "market_cap": 37505617920.0
+      "market_cap": 40952078336.0
     },
     "1801.T": {
       "ticker": "1801.T",
@@ -675,7 +675,7 @@
       "eps_growth": 52.1,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 1712168239104.0
+      "market_cap": 1819739029504.0
     },
     "1871.T": {
       "ticker": "1871.T",
@@ -696,7 +696,7 @@
       "eps_growth": -11.600000000000001,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 107740577792.0
+      "market_cap": 111911477248.0
     },
     "1852.T": {
       "ticker": "1852.T",
@@ -717,7 +717,7 @@
       "eps_growth": -5.0,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 68135968768.0
+      "market_cap": 70683107328.0
     },
     "1879.T": {
       "ticker": "1879.T",
@@ -738,7 +738,7 @@
       "eps_growth": 67.60000000000001,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 117914509312.0
+      "market_cap": 119844659200.0
     },
     "1887.T": {
       "ticker": "1887.T",
@@ -759,7 +759,7 @@
       "eps_growth": 21.7,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 39659237376.0
+      "market_cap": 39419842560.0
     },
     "1860.T": {
       "ticker": "1860.T",
@@ -780,7 +780,7 @@
       "eps_growth": 35.6,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 406207954944.0
+      "market_cap": 417182515200.0
     },
     "1815.T": {
       "ticker": "1815.T",
@@ -801,7 +801,7 @@
       "eps_growth": 18192.123,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 58286895104.0
+      "market_cap": 60232396800.0
     },
     "1861.T": {
       "ticker": "1861.T",
@@ -822,7 +822,7 @@
       "eps_growth": 48.3,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 196062887936.0
+      "market_cap": 201307029504.0
     },
     "1878.T": {
       "ticker": "1878.T",
@@ -843,7 +843,7 @@
       "eps_growth": 59.699999999999996,
       "sector": "Real Estate",
       "industry": "Real Estate - Diversified",
-      "market_cap": 1049586892800.0
+      "market_cap": 1067183243264.0
     },
     "1882.T": {
       "ticker": "1882.T",
@@ -864,7 +864,7 @@
       "eps_growth": -64.3,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 69749964800.0
+      "market_cap": 71330963456.0
     },
     "1820.T": {
       "ticker": "1820.T",
@@ -885,7 +885,7 @@
       "eps_growth": 39.7,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 215000743936.0
+      "market_cap": 219936489472.0
     },
     "1835.T": {
       "ticker": "1835.T",
@@ -906,7 +906,7 @@
       "eps_growth": -18.2,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 130900443136.0
+      "market_cap": 135206371328.0
     },
     "1885.T": {
       "ticker": "1885.T",
@@ -927,7 +927,7 @@
       "eps_growth": 30.8,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 161713045504.0
+      "market_cap": 178233835520.0
     },
     "1873.T": {
       "ticker": "1873.T",
@@ -948,7 +948,7 @@
       "eps_growth": null,
       "sector": "Consumer Cyclical",
       "industry": "Residential Construction",
-      "market_cap": 12919415808.0
+      "market_cap": 13079408640.0
     },
     "1870.T": {
       "ticker": "1870.T",
@@ -969,7 +969,7 @@
       "eps_growth": -41.0,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 89099624448.0
+      "market_cap": 94636163072.0
     },
     "1888.T": {
       "ticker": "1888.T",
@@ -990,7 +990,7 @@
       "eps_growth": 101.2,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 42852073472.0
+      "market_cap": 44510040064.0
     },
     "1893.T": {
       "ticker": "1893.T",
@@ -1011,7 +1011,7 @@
       "eps_growth": 27.400000000000002,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 333894549504.0
+      "market_cap": 351460884480.0
     },
     "1898.T": {
       "ticker": "1898.T",
@@ -1032,7 +1032,7 @@
       "eps_growth": 8.0,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 52324933632.0
+      "market_cap": 52801613824.0
     },
     "1899.T": {
       "ticker": "1899.T",
@@ -1053,7 +1053,7 @@
       "eps_growth": 19.8,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 71898570752.0
+      "market_cap": 73189679104.0
     },
     "1925.T": {
       "ticker": "1925.T",
@@ -1071,10 +1071,10 @@
       "total_debt": 3717741936640.0,
       "debt_to_equity": 120.677,
       "rev_growth": 12.4,
-      "eps_growth": 12283.215,
+      "eps_growth": 8.7,
       "sector": "Real Estate",
       "industry": "Real Estate - Development",
-      "market_cap": 2865371545600.0
+      "market_cap": 2869708193792.0
     },
     "1911.T": {
       "ticker": "1911.T",
@@ -1095,7 +1095,7 @@
       "eps_growth": -37.9,
       "sector": "Consumer Cyclical",
       "industry": "Residential Construction",
-      "market_cap": 669901127680.0
+      "market_cap": 711290912768.0
     },
     "1934.T": {
       "ticker": "1934.T",
@@ -1116,7 +1116,7 @@
       "eps_growth": 53.800000000000004,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 168344633344.0
+      "market_cap": 173704183808.0
     },
     "1929.T": {
       "ticker": "1929.T",
@@ -1137,7 +1137,7 @@
       "eps_growth": 28.1,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 47222247424.0
+      "market_cap": 48434147328.0
     },
     "1928.T": {
       "ticker": "1928.T",
@@ -1158,7 +1158,7 @@
       "eps_growth": -2.4,
       "sector": "Consumer Cyclical",
       "industry": "Residential Construction",
-      "market_cap": 2224671948800.0
+      "market_cap": 2245420908544.0
     },
     "1926.T": {
       "ticker": "1926.T",
@@ -1179,7 +1179,7 @@
       "eps_growth": 39.800000000000004,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 157377363968.0
+      "market_cap": 166741147648.0
     },
     "1961.T": {
       "ticker": "1961.T",
@@ -1200,7 +1200,7 @@
       "eps_growth": 57.099999999999994,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 352961101824.0
+      "market_cap": 386098692096.0
     },
     "1938.T": {
       "ticker": "1938.T",
@@ -1218,10 +1218,10 @@
       "total_debt": 5500000256.0,
       "debt_to_equity": 7.909,
       "rev_growth": 6.2,
-      "eps_growth": 62.8,
+      "eps_growth": 62.7,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 62471647232.0
+      "market_cap": 65648594944.0
     },
     "1951.T": {
       "ticker": "1951.T",
@@ -1242,7 +1242,7 @@
       "eps_growth": 31.2,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 467973734400.0
+      "market_cap": 496765894656.0
     },
     "1950.T": {
       "ticker": "1950.T",
@@ -1263,7 +1263,7 @@
       "eps_growth": 82.1,
       "sector": "Industrials",
       "industry": "Infrastructure Operations",
-      "market_cap": 205247660032.0
+      "market_cap": 219540668416.0
     },
     "1959.T": {
       "ticker": "1959.T",
@@ -1284,7 +1284,7 @@
       "eps_growth": 79.10000000000001,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 510335254528.0
+      "market_cap": 538286227456.0
     },
     "1944.T": {
       "ticker": "1944.T",
@@ -1305,7 +1305,7 @@
       "eps_growth": 38.4,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 913718640640.0
+      "market_cap": 976552263680.0
     },
     "1945.T": {
       "ticker": "1945.T",
@@ -1326,7 +1326,7 @@
       "eps_growth": 43.4,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 56892895232.0
+      "market_cap": 61733433344.0
     },
     "1963.T": {
       "ticker": "1963.T",
@@ -1347,7 +1347,7 @@
       "eps_growth": 277.7,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 468295352320.0
+      "market_cap": 476646965248.0
     },
     "1942.T": {
       "ticker": "1942.T",
@@ -1368,7 +1368,7 @@
       "eps_growth": 18.8,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 837670207488.0
+      "market_cap": 950712860672.0
     },
     "1939.T": {
       "ticker": "1939.T",
@@ -1389,7 +1389,7 @@
       "eps_growth": 62.4,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 107093794816.0
+      "market_cap": 115382788096.0
     },
     "1930.T": {
       "ticker": "1930.T",
@@ -1410,7 +1410,7 @@
       "eps_growth": 176.29999999999998,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 36990914560.0
+      "market_cap": 38827741184.0
     },
     "1941.T": {
       "ticker": "1941.T",
@@ -1431,7 +1431,7 @@
       "eps_growth": 37.4,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 264771600384.0
+      "market_cap": 275362480128.0
     },
     "1952.T": {
       "ticker": "1952.T",
@@ -1452,7 +1452,7 @@
       "eps_growth": 9.0,
       "sector": "Industrials",
       "industry": "Building Products & Equipment",
-      "market_cap": 130380939264.0
+      "market_cap": 136487567360.0
     },
     "1946.T": {
       "ticker": "1946.T",
@@ -1473,7 +1473,7 @@
       "eps_growth": -38.7,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 157596745728.0
+      "market_cap": 168346222592.0
     },
     "1968.T": {
       "ticker": "1968.T",
@@ -1494,7 +1494,7 @@
       "eps_growth": 2.1999999999999997,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 133907292160.0
+      "market_cap": 143814656000.0
     },
     "1964.T": {
       "ticker": "1964.T",
@@ -1515,7 +1515,7 @@
       "eps_growth": 5.8999999999999995,
       "sector": "Industrials",
       "industry": "Specialty Industrial Machinery",
-      "market_cap": 24923527168.0
+      "market_cap": 25726294016.0
     },
     "1975.T": {
       "ticker": "1975.T",
@@ -1536,7 +1536,7 @@
       "eps_growth": 10.7,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 78791458816.0
+      "market_cap": 83837214720.0
     },
     "1969.T": {
       "ticker": "1969.T",
@@ -1557,70 +1557,70 @@
       "eps_growth": -54.2,
       "sector": "Industrials",
       "industry": "Building Products & Equipment",
-      "market_cap": 524039979008.0
+      "market_cap": 555458822144.0
     },
     "1976.T": {
       "ticker": "1976.T",
       "name": "MEISEI INDUSTRIAL Co.,Ltd.",
-      "eps": 116.94,
-      "bps": 1484.4,
-      "dps": 80.0,
-      "roe": 8.23943661971831,
-      "op_margin": 8.276,
-      "net_income": 5548000256.0,
-      "total_cash": 37404999680.0,
+      "eps": 121.99,
+      "bps": 1514.57,
+      "dps": 65.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 7.831,
+      "op_margin": 12.533,
+      "net_income": 5470000128.0,
+      "total_cash": 37303001088.0,
       "total_debt": 800000000.0,
-      "debt_to_equity": 1.165,
-      "rev_growth": -5.3,
-      "eps_growth": 10.7,
+      "debt_to_equity": 1.143,
+      "rev_growth": 3.8,
+      "eps_growth": -3.6999999999999997,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 79640133632.0,
-      "dividend_yield": 3.75,
-      "per": 14.2,
-      "pbr": 1.17
+      "market_cap": 74142892032.0
     },
     "1980.T": {
       "ticker": "1980.T",
       "name": "Dai-Dan Co., Ltd.",
-      "eps": 207.28,
-      "bps": 1006.684,
-      "dps": 86.0,
-      "roe": 20.916030534351147,
-      "op_margin": 17.727,
-      "net_income": 26457999360.0,
-      "total_cash": 82575998976.0,
-      "total_debt": 3343000064.0,
-      "debt_to_equity": 2.518,
-      "rev_growth": 2.4,
-      "eps_growth": -5.1,
+      "eps": 231.73,
+      "bps": 1078.27,
+      "dps": 93.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 23.603001000000003,
+      "op_margin": 15.434000000000001,
+      "net_income": 30613999616.0,
+      "total_cash": 92336996352.0,
+      "total_debt": 3164000000.0,
+      "debt_to_equity": 2.225,
+      "rev_growth": 12.1,
+      "eps_growth": 73.2,
       "sector": "Industrials",
       "industry": "Specialty Industrial Machinery",
-      "market_cap": 357083447296.0,
-      "dividend_yield": 3.08,
-      "per": 13.1,
-      "pbr": 2.74
+      "market_cap": 433973428224.0
     },
     "2001.T": {
       "ticker": "2001.T",
       "name": "Nippn Corporation",
-      "eps": 256.89,
-      "bps": 3402.451,
+      "eps": 256.44,
+      "bps": 3493.63,
       "dps": 68.0,
-      "roe": 7.5221238938053085,
-      "op_margin": 4.0149998,
-      "net_income": 21390000128.0,
-      "total_cash": 61928001536.0,
-      "total_debt": 78230003712.0,
-      "debt_to_equity": 27.091,
-      "rev_growth": 2.9000000000000004,
-      "eps_growth": -2.5,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 8.0690004,
+      "op_margin": 4.638,
+      "net_income": 22759999488.0,
+      "total_cash": 67614998528.0,
+      "total_debt": 77718003712.0,
+      "debt_to_equity": 26.207,
+      "rev_growth": 2.5,
+      "eps_growth": 31.7,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 240223141888.0,
-      "dividend_yield": 2.34,
-      "per": 11.3,
-      "pbr": 0.85
+      "market_cap": 248820252672.0
     },
     "2002.T": {
       "ticker": "2002.T",
@@ -1632,7 +1632,7 @@
       "per": null,
       "pbr": null,
       "roe": 7.933,
-      "op_margin": 5.1880002,
+      "op_margin": 5.355,
       "net_income": 40418000896.0,
       "total_cash": 92376997888.0,
       "total_debt": 87090003968.0,
@@ -1641,112 +1641,112 @@
       "eps_growth": null,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 625524670464.0
+      "market_cap": 665205735424.0
     },
     "1982.T": {
       "ticker": "1982.T",
       "name": "Hibiya Engineering, Ltd.",
-      "eps": 206.81,
-      "bps": 1745.34,
+      "eps": 208.81,
+      "bps": 1755.13,
       "dps": 110.0,
       "dividend_yield": null,
       "per": null,
       "pbr": null,
-      "roe": 12.591,
-      "op_margin": 12.158,
-      "net_income": 9061000192.0,
-      "total_cash": 33962000384.0,
+      "roe": 12.853,
+      "op_margin": 12.828000000000001,
+      "net_income": 9432000512.0,
+      "total_cash": 49935998976.0,
       "total_debt": 0.0,
       "debt_to_equity": null,
-      "rev_growth": -6.5,
-      "eps_growth": 33.1,
+      "rev_growth": -1.7000000000000002,
+      "eps_growth": 31.5,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 129778548736.0
+      "market_cap": 129365778432.0
     },
     "2004.T": {
       "ticker": "2004.T",
       "name": "Showa Sangyo Co., Ltd.",
-      "eps": 292.34,
-      "bps": 4679.15,
+      "eps": 353.88,
+      "bps": 4804.96,
       "dps": 140.0,
       "dividend_yield": null,
       "per": null,
       "pbr": null,
-      "roe": 7.2749999999999995,
-      "op_margin": 3.7670000000000003,
-      "net_income": 10604999680.0,
-      "total_cash": 6054000128.0,
-      "total_debt": 53540999168.0,
-      "debt_to_equity": 34.46,
-      "rev_growth": 9.1,
-      "eps_growth": -0.3,
+      "roe": 6.0599998,
+      "op_margin": 3.197,
+      "net_income": 9134000128.0,
+      "total_cash": 5464000000.0,
+      "total_debt": 56285999104.0,
+      "debt_to_equity": 35.297,
+      "rev_growth": 4.1000000000000005,
+      "eps_growth": -51.2,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 133890031616.0
+      "market_cap": 130634866688.0
     },
     "1979.T": {
       "ticker": "1979.T",
       "name": "Taikisha Ltd.",
-      "eps": 285.72,
-      "bps": 2770.2,
+      "eps": 285.77,
+      "bps": 2692.39,
       "dps": 119.0,
       "dividend_yield": null,
       "per": null,
       "pbr": null,
-      "roe": 9.6219994,
-      "op_margin": 5.7740003,
-      "net_income": 14787999744.0,
-      "total_cash": 78845001728.0,
-      "total_debt": 3643000064.0,
-      "debt_to_equity": 1.983,
-      "rev_growth": -4.2,
-      "eps_growth": -26.5,
+      "roe": 9.060001,
+      "op_margin": 7.561,
+      "net_income": 14261999616.0,
+      "total_cash": 70128001024.0,
+      "total_debt": 3060000000.0,
+      "debt_to_equity": 1.71,
+      "rev_growth": 7.3,
+      "eps_growth": -10.5,
       "sector": "Industrials",
       "industry": "Building Products & Equipment",
-      "market_cap": 225381023744.0
+      "market_cap": 217467338752.0
     },
     "2053.T": {
       "ticker": "2053.T",
       "name": "Chubu Shiryo Co., Ltd.",
-      "eps": 190.59,
-      "bps": 2611.425,
+      "eps": 240.41,
+      "bps": 2677.62,
       "dps": 76.0,
-      "roe": 9.27710843373494,
-      "op_margin": 2.1919999999999997,
-      "net_income": 7992999936.0,
-      "total_cash": 12199000064.0,
-      "total_debt": 7288000000.0,
-      "debt_to_equity": 9.712,
-      "rev_growth": 7.7,
-      "eps_growth": 248.20000000000002,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 11.373999999999999,
+      "op_margin": 3.2360002,
+      "net_income": 8293000192.0,
+      "total_cash": 13351999488.0,
+      "total_debt": 6601999872.0,
+      "debt_to_equity": 8.576,
+      "rev_growth": 11.4,
+      "eps_growth": 30.9,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 57449934848.0,
-      "dividend_yield": 3.8,
-      "per": 8.3,
-      "pbr": 0.77
+      "market_cap": 55948128256.0
     },
     "2108.T": {
       "ticker": "2108.T",
       "name": "Nitten Co., Ltd.",
-      "eps": 133.79,
-      "bps": 2159.34,
+      "eps": 135.2,
+      "bps": 2236.83,
       "dps": 90.0,
       "dividend_yield": null,
       "per": null,
       "pbr": null,
-      "roe": 6.959,
-      "op_margin": 1.555,
-      "net_income": 5196000256.0,
-      "total_cash": 5318000128.0,
-      "total_debt": 4000000.0,
-      "debt_to_equity": 0.005,
-      "rev_growth": -9.0,
-      "eps_growth": 106.4,
+      "roe": 11.026,
+      "op_margin": 1.031,
+      "net_income": 8349000192.0,
+      "total_cash": 11429999616.0,
+      "total_debt": 0.0,
+      "debt_to_equity": null,
+      "rev_growth": -2.6,
+      "eps_growth": 336.0,
       "sector": "Consumer Defensive",
       "industry": "Confectioners",
-      "market_cap": 61083017216.0
+      "market_cap": 63168774144.0
     },
     "2109.T": {
       "ticker": "2109.T",
@@ -1757,17 +1757,17 @@
       "dividend_yield": null,
       "per": null,
       "pbr": null,
-      "roe": 2.319,
-      "op_margin": 8.571999499999999,
-      "net_income": 4222000128.0,
-      "total_cash": 31466000384.0,
-      "total_debt": 35135000576.0,
-      "debt_to_equity": 30.406,
-      "rev_growth": -3.3000000000000003,
-      "eps_growth": 11.799999999999999,
+      "roe": 1.6139998999999998,
+      "op_margin": 7.273000000000001,
+      "net_income": 3456999936.0,
+      "total_cash": 24048001024.0,
+      "total_debt": 32910999552.0,
+      "debt_to_equity": 28.104,
+      "rev_growth": -4.3999999999999995,
+      "eps_growth": -37.2,
       "sector": "Consumer Defensive",
       "industry": "Confectioners",
-      "market_cap": 111242018816.0
+      "market_cap": 110463631360.0
     },
     "2121.T": {
       "ticker": "2121.T",
@@ -1778,101 +1778,101 @@
       "dividend_yield": null,
       "per": null,
       "pbr": null,
-      "roe": 10.9239995,
-      "op_margin": 11.535,
-      "net_income": 21681000448.0,
-      "total_cash": 109435002880.0,
-      "total_debt": 44249001984.0,
-      "debt_to_equity": 22.649,
-      "rev_growth": 50.3,
-      "eps_growth": 328.6,
+      "roe": 10.86,
+      "op_margin": 14.267,
+      "net_income": 22246000640.0,
+      "total_cash": 110293999616.0,
+      "total_debt": 45648998400.0,
+      "debt_to_equity": 22.851,
+      "rev_growth": 35.6,
+      "eps_growth": 19.0,
       "sector": "Communication Services",
       "industry": "Electronic Gaming & Multimedia",
-      "market_cap": 248175509504.0
+      "market_cap": 257324744704.0
     },
     "2117.T": {
       "ticker": "2117.T",
       "name": "WELLNEO SUGAR Co., Ltd.",
-      "eps": 198.54,
-      "bps": 2367.03,
+      "eps": 198.52,
+      "bps": 2445.72,
       "dps": 119.0,
       "dividend_yield": null,
       "per": null,
       "pbr": null,
-      "roe": 9.072,
-      "op_margin": 10.761999999999999,
-      "net_income": 6842999808.0,
-      "total_cash": 10366999552.0,
-      "total_debt": 15729999872.0,
-      "debt_to_equity": 20.299,
-      "rev_growth": -5.2,
-      "eps_growth": 21.3,
+      "roe": 9.2819996,
+      "op_margin": 10.706,
+      "net_income": 7232999936.0,
+      "total_cash": 9004999680.0,
+      "total_debt": 11704000512.0,
+      "debt_to_equity": 14.612,
+      "rev_growth": -0.3,
+      "eps_growth": 20.9,
       "sector": "Consumer Defensive",
       "industry": "Confectioners",
-      "market_cap": 90227458048.0
+      "market_cap": 90947575808.0
     },
     "2120.T": {
       "ticker": "2120.T",
       "name": "LIFULL Co.,Ltd.",
-      "eps": 19.5,
-      "bps": 218.1,
-      "dps": 6.72,
+      "eps": 22.21,
+      "bps": 217.99,
+      "dps": 8.17,
       "dividend_yield": null,
       "per": null,
       "pbr": null,
-      "roe": 11.5109995,
-      "op_margin": 12.638,
-      "net_income": 3124999936.0,
-      "total_cash": 10156000256.0,
-      "total_debt": 10136999936.0,
-      "debt_to_equity": 35.796,
-      "rev_growth": 4.6,
-      "eps_growth": -15.2,
+      "roe": 10.163999,
+      "op_margin": 13.430999,
+      "net_income": 2836000000.0,
+      "total_cash": 11004000256.0,
+      "total_debt": 10421000192.0,
+      "debt_to_equity": 36.767,
+      "rev_growth": 5.6000000000000005,
+      "eps_growth": -23.5,
       "sector": "Communication Services",
       "industry": "Internet Content & Information",
-      "market_cap": 31186761728.0
+      "market_cap": 32085145600.0
     },
     "2146.T": {
       "ticker": "2146.T",
       "name": "UT Group Co.,Ltd.",
-      "eps": 11.66,
-      "bps": 53.697,
-      "dps": 13.34,
-      "roe": 24.337899543378995,
-      "op_margin": 8.3009996,
-      "net_income": 7810999808.0,
-      "total_cash": 28593999872.0,
-      "total_debt": 9143000064.0,
-      "debt_to_equity": 28.649,
-      "rev_growth": 1.2,
-      "eps_growth": 46.0,
+      "eps": 12.46,
+      "bps": 44.2,
+      "dps": 11.87,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 24.294001,
+      "op_margin": 6.797000000000001,
+      "net_income": 7699999744.0,
+      "total_cash": 29084000256.0,
+      "total_debt": 8618000384.0,
+      "debt_to_equity": 26.992,
+      "rev_growth": 3.6999999999999997,
+      "eps_growth": -7.7,
       "sector": "Industrials",
       "industry": "Staffing & Employment Services",
-      "market_cap": 133125554176.0,
-      "dividend_yield": 4.35,
-      "per": 21.9,
-      "pbr": 5.33
+      "market_cap": 136418050048.0
     },
     "2124.T": {
       "ticker": "2124.T",
       "name": "JAC Recruitment Co., Ltd.",
-      "eps": 56.77,
-      "bps": 137.282,
+      "eps": 54.29,
+      "bps": 117.54,
       "dps": 38.0,
-      "roe": 39.402173913043484,
-      "op_margin": 22.097,
-      "net_income": 9015000064.0,
-      "total_cash": 20632000512.0,
-      "total_debt": 242000000.0,
-      "debt_to_equity": 1.109,
-      "rev_growth": 7.199999999999999,
-      "eps_growth": -2.8000000000000003,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 42.721,
+      "op_margin": 25.978002,
+      "net_income": 8462000128.0,
+      "total_cash": 15658999808.0,
+      "total_debt": 191000000.0,
+      "debt_to_equity": 1.039,
+      "rev_growth": 13.4,
+      "eps_growth": -19.7,
       "sector": "Industrials",
       "industry": "Staffing & Employment Services",
-      "market_cap": 158317821952.0,
-      "dividend_yield": 3.82,
-      "per": 18.4,
-      "pbr": 7.25
+      "market_cap": 179648348160.0
     },
     "2130.T": {
       "ticker": "2130.T",
@@ -1883,17 +1883,17 @@
       "dividend_yield": null,
       "per": null,
       "pbr": null,
-      "roe": 19.489999,
-      "op_margin": -6.8870000000000005,
-      "net_income": 1212999936.0,
-      "total_cash": 3739000064.0,
-      "total_debt": 603000000.0,
-      "debt_to_equity": 10.114,
+      "roe": 13.100999999999999,
+      "op_margin": 3.832,
+      "net_income": 755438016.0,
+      "total_cash": 3448000000.0,
+      "total_debt": 489000000.0,
+      "debt_to_equity": 8.212,
       "rev_growth": null,
       "eps_growth": null,
       "sector": "Communication Services",
       "industry": "Advertising Agencies",
-      "market_cap": 7639553536.0
+      "market_cap": 7343746048.0
     },
     "2060.T": {
       "ticker": "2060.T",
@@ -1905,7 +1905,7 @@
       "per": null,
       "pbr": null,
       "roe": 10.9560005,
-      "op_margin": 2.7929999,
+      "op_margin": 3.004,
       "net_income": 6780000256.0,
       "total_cash": 9326000128.0,
       "total_debt": 26161000448.0,
@@ -1914,154 +1914,154 @@
       "eps_growth": 22.400000000000002,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 53155840000.0
+      "market_cap": 50730573824.0
     },
     "2148.T": {
       "ticker": "2148.T",
       "name": "ITmedia Inc.",
-      "eps": 61.11,
-      "bps": 362.939,
+      "eps": 70.78,
+      "bps": 378.78,
       "dps": 50.0,
-      "roe": 19.54022988505747,
-      "op_margin": 23.929001,
-      "net_income": 1296468992.0,
-      "total_cash": 2473999872.0,
-      "total_debt": 147000000.0,
-      "debt_to_equity": 2.079,
-      "rev_growth": 17.5,
-      "eps_growth": 43.6,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 17.082000999999998,
+      "op_margin": 21.965,
+      "net_income": 1312999936.0,
+      "total_cash": 3120999936.0,
+      "total_debt": 108000000.0,
+      "debt_to_equity": 1.458,
+      "rev_growth": 8.0,
+      "eps_growth": 5.6000000000000005,
       "sector": "Communication Services",
       "industry": "Advertising Agencies",
-      "market_cap": 24005949440.0,
-      "dividend_yield": 4.06,
-      "per": 17.4,
-      "pbr": 3.4
+      "market_cap": 23853621248.0
     },
     "2157.T": {
       "ticker": "2157.T",
       "name": "Koshidaka Holdings Co., Ltd.",
-      "eps": 66.95,
-      "bps": 470.71,
-      "dps": 28.0,
-      "roe": 19.051724137931032,
-      "op_margin": 12.576,
-      "net_income": 5382080000.0,
-      "total_cash": 7119831040.0,
-      "total_debt": 14128246784.0,
-      "debt_to_equity": 36.208,
-      "rev_growth": 17.7,
-      "eps_growth": -25.6,
+      "eps": 82.22,
+      "bps": 489.08,
+      "dps": 30.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 16.377,
+      "op_margin": 13.322999999999999,
+      "net_income": 6346360832.0,
+      "total_cash": 6538290176.0,
+      "total_debt": 9587678208.0,
+      "debt_to_equity": 22.556,
+      "rev_growth": 16.7,
+      "eps_growth": null,
       "sector": "Consumer Cyclical",
       "industry": "Leisure",
-      "market_cap": 84193886208.0,
-      "dividend_yield": 2.76,
-      "per": 11.6,
-      "pbr": 2.21
+      "market_cap": 82217787392.0
     },
     "2154.T": {
       "ticker": "2154.T",
       "name": "Open Up Group Inc.",
-      "eps": 138.87,
-      "bps": 944.36,
-      "dps": 100.0,
-      "roe": 15.277777777777779,
-      "op_margin": 7.1419999999999995,
-      "net_income": 11829000192.0,
-      "total_cash": 23190999040.0,
-      "total_debt": 9982999552.0,
-      "debt_to_equity": 12.433,
+      "eps": 144.74,
+      "bps": 922.88,
+      "dps": 90.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 15.155,
+      "op_margin": 9.631,
+      "net_income": 11525999616.0,
+      "total_cash": 18779000832.0,
+      "total_debt": 10007000064.0,
+      "debt_to_equity": 12.746,
       "rev_growth": 2.6,
-      "eps_growth": -43.2,
+      "eps_growth": -10.100000000000001,
       "sector": "Industrials",
       "industry": "Staffing & Employment Services",
-      "market_cap": 176887087104.0,
-      "dividend_yield": 4.32,
-      "per": 14.4,
-      "pbr": 2.2
+      "market_cap": 169920348160.0
     },
     "2163.T": {
       "ticker": "2163.T",
       "name": "Artner Co., Ltd.",
-      "eps": 59.26,
-      "bps": 242.059,
-      "dps": 64.5,
-      "roe": 24.363636363636363,
-      "op_margin": 18.056999,
-      "net_income": 1323117056.0,
-      "total_cash": 4458608128.0,
-      "total_debt": 1009776000.0,
-      "debt_to_equity": 19.678,
-      "rev_growth": 23.0,
-      "eps_growth": 18.0,
+      "eps": 58.83,
+      "bps": 260.34,
+      "dps": 43.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 24.709999999999997,
+      "op_margin": 14.639,
+      "net_income": 1303620992.0,
+      "total_cash": 4326000128.0,
+      "total_debt": 982000000.0,
+      "debt_to_equity": 17.793,
+      "rev_growth": 18.0,
+      "eps_growth": -4.5,
       "sector": "Industrials",
       "industry": "Staffing & Employment Services",
-      "market_cap": 20626944000.0,
-      "dividend_yield": 4.42,
-      "per": 16.5,
-      "pbr": 4.02
+      "market_cap": 9857686528.0
     },
     "2153.T": {
       "ticker": "2153.T",
       "name": "E J Holdings Inc.",
-      "eps": 189.35,
-      "bps": 2240.081,
-      "dps": 72.0,
-      "roe": 9.230769230769232,
-      "op_margin": 23.108999999999998,
-      "net_income": 3371000064.0,
-      "total_cash": 24857999360.0,
-      "total_debt": 6920999936.0,
-      "debt_to_equity": 17.184,
-      "rev_growth": 0.7000000000000001,
-      "eps_growth": 1.9,
+      "eps": 205.83,
+      "bps": 2190.41,
+      "dps": 82.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 11.3929994,
+      "op_margin": 10.559000000000001,
+      "net_income": 4264999936.0,
+      "total_cash": 20280000512.0,
+      "total_debt": 6673999872.0,
+      "debt_to_equity": 16.947,
+      "rev_growth": 18.3,
+      "eps_growth": null,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 33633343488.0,
-      "dividend_yield": 4.38,
-      "per": 9.1,
-      "pbr": 0.84
+      "market_cap": 32482871296.0
     },
     "2127.T": {
       "ticker": "2127.T",
       "name": "Nihon M&A Center Holdings Inc.",
-      "eps": 39.38,
-      "bps": 149.834,
-      "dps": 25.0,
-      "roe": 28.22085889570552,
-      "op_margin": 25.812997999999997,
-      "net_income": 12999000064.0,
-      "total_cash": 32927000576.0,
+      "eps": 42.23,
+      "bps": 160.98,
+      "dps": 29.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 25.298,
+      "op_margin": 36.325002,
+      "net_income": 12382000128.0,
+      "total_cash": 39111999488.0,
       "total_debt": 2800000000.0,
-      "debt_to_equity": 5.866,
-      "rev_growth": 1.0,
-      "eps_growth": 33.800000000000004,
+      "debt_to_equity": 5.461,
+      "rev_growth": -0.5,
+      "eps_growth": -15.9,
       "sector": "Financial Services",
       "industry": "Capital Markets",
-      "market_cap": 218293960704.0,
-      "dividend_yield": 4.21,
-      "per": 16.3,
-      "pbr": 4.6
+      "market_cap": 199908098048.0
     },
     "2170.T": {
       "ticker": "2170.T",
       "name": "Link and Motivation Inc.",
-      "eps": 14.86,
-      "bps": 115.195,
+      "eps": 32.5,
+      "bps": 87.57,
       "dps": 16.4,
-      "roe": 28.256880733944957,
-      "op_margin": 15.051,
-      "net_income": 1644999936.0,
-      "total_cash": 7864999936.0,
-      "total_debt": 18127998976.0,
-      "debt_to_equity": 114.142,
-      "rev_growth": 9.6,
-      "eps_growth": -9.2,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 12.815999999999999,
+      "op_margin": 9.352,
+      "net_income": 1492000000.0,
+      "total_cash": 8181000192.0,
+      "total_debt": 21795999744.0,
+      "debt_to_equity": 173.715,
+      "rev_growth": 8.799999999999999,
+      "eps_growth": -18.4,
       "sector": "Industrials",
       "industry": "Consulting Services",
-      "market_cap": 75635105792.0,
-      "dividend_yield": 2.28,
-      "per": 21.8,
-      "pbr": 6.16
+      "market_cap": 55689347072.0
     },
     "2168.T": {
       "ticker": "2168.T",
@@ -2087,23 +2087,23 @@
     "2181.T": {
       "ticker": "2181.T",
       "name": "Persol Holdings Co.,Ltd.",
-      "eps": 19.16,
-      "bps": 99.262,
+      "eps": 41.77,
+      "bps": 103.08,
       "dps": 13.0,
-      "roe": 20.066666666666666,
-      "op_margin": 4.453,
-      "net_income": 44216000512.0,
-      "total_cash": 82836996096.0,
-      "total_debt": 83358998528.0,
-      "debt_to_equity": 34.607,
-      "rev_growth": 13.5,
-      "eps_growth": 13.5,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 19.014,
+      "op_margin": 4.046,
+      "net_income": 43108999168.0,
+      "total_cash": 76727001088.0,
+      "total_debt": 69754003456.0,
+      "debt_to_equity": 27.729,
+      "rev_growth": 10.4,
+      "eps_growth": -8.5,
       "sector": "Industrials",
       "industry": "Staffing & Employment Services",
-      "market_cap": 666741702656.0,
-      "dividend_yield": 4.35,
-      "per": 15.0,
-      "pbr": 3.01
+      "market_cap": 625597284352.0
     },
     "2201.T": {
       "ticker": "2201.T",
@@ -2129,107 +2129,107 @@
     "2206.T": {
       "ticker": "2206.T",
       "name": "Ezaki Glico Co., Ltd.",
-      "eps": 99.45,
-      "bps": 3284.591,
+      "eps": 145.7,
+      "bps": 4331.82,
       "dps": 95.0,
-      "roe": 3.314285714285714,
-      "op_margin": 4.4990000000000006,
-      "net_income": 11733000192.0,
-      "total_cash": 105608003584.0,
-      "total_debt": 30331000832.0,
-      "debt_to_equity": 13.73,
-      "rev_growth": 19.8,
-      "eps_growth": 49.1,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 2.0920001,
+      "op_margin": 2.093,
+      "net_income": 5487000064.0,
+      "total_cash": 57232998400.0,
+      "total_debt": 13909000192.0,
+      "debt_to_equity": 5.387,
+      "rev_growth": 0.4,
+      "eps_growth": -17.2,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 319234473984.0,
-      "dividend_yield": 1.82,
-      "per": 35.0,
-      "pbr": 1.16
+      "market_cap": 298238443520.0
     },
     "2207.T": {
       "ticker": "2207.T",
       "name": "Meito Co., Ltd.",
-      "eps": 183.16,
-      "bps": 4003.538,
+      "eps": 283.29,
+      "bps": 4169.68,
       "dps": 80.0,
-      "roe": 7.024793388429752,
-      "op_margin": 2.8719999,
-      "net_income": 3083000064.0,
-      "total_cash": 5047000064.0,
-      "total_debt": 18577999872.0,
-      "debt_to_equity": 28.465,
-      "rev_growth": 2.0,
-      "eps_growth": 5.5,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 5.8590002000000005,
+      "op_margin": 3.024,
+      "net_income": 3712999936.0,
+      "total_cash": 5144999936.0,
+      "total_debt": 19420000256.0,
+      "debt_to_equity": 28.955,
+      "rev_growth": 1.3,
+      "eps_growth": 58.699999999999996,
       "sector": "Consumer Defensive",
       "industry": "Confectioners",
-      "market_cap": 55645474816.0,
-      "dividend_yield": 2.33,
-      "per": 12.1,
-      "pbr": 0.85
+      "market_cap": 59001450496.0
     },
     "2229.T": {
       "ticker": "2229.T",
       "name": "Calbee, Inc.",
-      "eps": 139.86,
-      "bps": 1706.794,
+      "eps": 143.23,
+      "bps": 1715.73,
       "dps": 69.0,
-      "roe": 8.41121495327103,
-      "op_margin": 7.591,
-      "net_income": 17869000704.0,
-      "total_cash": 45233999872.0,
-      "total_debt": 36714000384.0,
-      "debt_to_equity": 16.774,
-      "rev_growth": 5.5,
-      "eps_growth": 18.4,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 8.314,
+      "op_margin": 7.926,
+      "net_income": 17838999552.0,
+      "total_cash": 48264998912.0,
+      "total_debt": 37356998656.0,
+      "debt_to_equity": 17.065,
+      "rev_growth": 6.5,
+      "eps_growth": 2.0,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 372909965312.0,
-      "dividend_yield": 2.25,
-      "per": 21.4,
-      "pbr": 1.8
+      "market_cap": 404020494336.0
     },
     "2264.T": {
       "ticker": "2264.T",
       "name": "Morinaga Milk Industry Co., Ltd.",
-      "eps": 68.97,
-      "bps": 3430.613,
-      "dps": 25.0,
-      "roe": 7.5706214689265545,
-      "op_margin": 6.783,
-      "net_income": 22365999104.0,
-      "total_cash": 39208001536.0,
-      "total_debt": 132766998528.0,
-      "debt_to_equity": 47.077,
-      "rev_growth": 2.4,
-      "eps_growth": 299.3,
+      "eps": 71.25,
+      "bps": 879.15,
+      "dps": 28.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 7.8449994,
+      "op_margin": 6.008,
+      "net_income": 21636999168.0,
+      "total_cash": 40034000896.0,
+      "total_debt": 131596001280.0,
+      "debt_to_equity": 45.487,
+      "rev_growth": 2.7,
+      "eps_growth": -47.4,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 371053133824.0,
-      "dividend_yield": 2.17,
-      "per": 17.7,
-      "pbr": 1.34
+      "market_cap": 397131218944.0
     },
     "2212.T": {
       "ticker": "2212.T",
       "name": "Yamazaki Baking Co., Ltd.",
-      "eps": 213.6,
-      "bps": 2394.832,
+      "eps": 215.7,
+      "bps": 2443.45,
       "dps": 60.0,
-      "roe": 8.994082840236688,
-      "op_margin": 5.1269997,
-      "net_income": 42106998784.0,
-      "total_cash": 174626996224.0,
-      "total_debt": 97665998848.0,
-      "debt_to_equity": 18.655,
-      "rev_growth": 3.3000000000000003,
-      "eps_growth": 2.5,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 8.9549996,
+      "op_margin": 4.697,
+      "net_income": 43039997952.0,
+      "total_cash": 169247997952.0,
+      "total_debt": 95683002368.0,
+      "debt_to_equity": 17.921,
+      "rev_growth": 5.5,
+      "eps_growth": 14.2,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 717718028288.0,
-      "dividend_yield": 1.65,
-      "per": 16.9,
-      "pbr": 1.52
+      "market_cap": 889222070272.0
     },
     "2211.T": {
       "ticker": "2211.T",
@@ -2297,65 +2297,65 @@
     "2267.T": {
       "ticker": "2267.T",
       "name": "Yakult Honsha Co.,Ltd.",
-      "eps": 150.59,
-      "bps": 2090.054,
+      "eps": 161.94,
+      "bps": 2137.33,
       "dps": 72.0,
-      "roe": 7.745664739884393,
-      "op_margin": 8.3739996,
-      "net_income": 46222000128.0,
-      "total_cash": 217046007808.0,
-      "total_debt": 113009000448.0,
-      "debt_to_equity": 17.337,
-      "rev_growth": 3.3000000000000003,
-      "eps_growth": 19.400000000000002,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 7.793,
+      "op_margin": 8.772001,
+      "net_income": 43728998400.0,
+      "total_cash": 202809999360.0,
+      "total_debt": 111617998848.0,
+      "debt_to_equity": 17.04,
+      "rev_growth": 3.9,
+      "eps_growth": -17.0,
       "sector": "Consumer Defensive",
       "industry": "Beverages - Non-Alcoholic",
-      "market_cap": 805865324544.0,
-      "dividend_yield": 2.56,
-      "per": 17.3,
-      "pbr": 1.34
+      "market_cap": 777173794816.0
     },
     "2269.T": {
       "ticker": "2269.T",
       "name": "Meiji Holdings Co., Ltd.",
-      "eps": 129.21,
-      "bps": 2848.899,
+      "eps": 230.52,
+      "bps": 2880.33,
       "dps": 110.0,
-      "roe": 8.092783505154639,
-      "op_margin": 7.835,
-      "net_income": 40251998208.0,
-      "total_cash": 86347997184.0,
-      "total_debt": 138265001984.0,
-      "debt_to_equity": 16.913,
-      "rev_growth": 5.800000000000001,
-      "eps_growth": 51.2,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 5.691,
+      "op_margin": 8.3739996,
+      "net_income": 42643001344.0,
+      "total_cash": 82739003392.0,
+      "total_debt": 143945007104.0,
+      "debt_to_equity": 17.387,
+      "rev_growth": 2.5,
+      "eps_growth": 20.9,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 1212386639872.0,
-      "dividend_yield": 2.46,
-      "per": 19.4,
-      "pbr": 1.57
+      "market_cap": 1272095571968.0
     },
     "2198.T": {
       "ticker": "2198.T",
       "name": "IKK Holdings Inc.",
-      "eps": 78.11,
-      "bps": 411.884,
+      "eps": 24.71,
+      "bps": 422.55,
       "dps": 24.0,
-      "roe": 6.0,
-      "op_margin": 2.488,
-      "net_income": 2260000000.0,
-      "total_cash": 4786999808.0,
-      "total_debt": 2180000000.0,
-      "debt_to_equity": 18.052,
-      "rev_growth": -0.3,
-      "eps_growth": -19.900000000000002,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 20.243,
+      "op_margin": 9.024999000000001,
+      "net_income": 2324663040.0,
+      "total_cash": 4525837824.0,
+      "total_debt": 3110557952.0,
+      "debt_to_equity": 25.068,
+      "rev_growth": 11.899999999999999,
+      "eps_growth": 25.7,
       "sector": "Consumer Cyclical",
       "industry": "Personal Services",
-      "market_cap": 22958368768.0,
-      "dividend_yield": 3.04,
-      "per": 32.0,
-      "pbr": 1.92
+      "market_cap": 21445781504.0
     },
     "2175.T": {
       "ticker": "2175.T",
@@ -2423,86 +2423,86 @@
     "2282.T": {
       "ticker": "2282.T",
       "name": "NH Foods Ltd.",
-      "eps": 360.9,
-      "bps": 5683.791,
-      "dps": 180.0,
-      "roe": 7.161290322580646,
-      "op_margin": 4.478,
-      "net_income": 34420998144.0,
-      "total_cash": 74418003968.0,
-      "total_debt": 252983001088.0,
-      "debt_to_equity": 45.995,
-      "rev_growth": 8.7,
-      "eps_growth": -0.8,
+      "eps": 125.27,
+      "bps": 1900.82,
+      "dps": 60.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 5.84,
+      "op_margin": 3.267,
+      "net_income": 29272000512.0,
+      "total_cash": 53852000256.0,
+      "total_debt": 289803993088.0,
+      "debt_to_equity": 54.231,
+      "rev_growth": 4.3,
+      "eps_growth": -40.0,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 590992572416.0,
-      "dividend_yield": 2.83,
-      "per": 15.5,
-      "pbr": 1.11
+      "market_cap": 543059443712.0
     },
     "2292.T": {
       "ticker": "2292.T",
       "name": "S Foods Inc.",
-      "eps": 291.57,
-      "bps": 4129.79,
+      "eps": 205.16,
+      "bps": 4200.46,
       "dps": 110.0,
-      "roe": 4.928571428571428,
-      "op_margin": 2.2880001,
-      "net_income": 9217999872.0,
-      "total_cash": 30257999872.0,
-      "total_debt": 52778999808.0,
-      "debt_to_equity": 37.86,
-      "rev_growth": 8.6,
-      "eps_growth": -0.8999999999999999,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 6.463000000000001,
+      "op_margin": 2.311,
+      "net_income": 8302000128.0,
+      "total_cash": 28175998976.0,
+      "total_debt": 47978000384.0,
+      "debt_to_equity": 33.826,
+      "rev_growth": 7.3,
+      "eps_growth": -44.2,
       "sector": "Consumer Defensive",
       "industry": "Farm Products",
-      "market_cap": 90807304192.0,
-      "dividend_yield": 3.84,
-      "per": 14.0,
-      "pbr": 0.69
+      "market_cap": 85769158656.0
     },
     "2281.T": {
       "ticker": "2281.T",
       "name": "Prima Meat Packers, Ltd.",
-      "eps": 91.2,
-      "bps": 2417.284,
+      "eps": 149.2,
+      "bps": 2438.82,
       "dps": 80.0,
-      "roe": 6.196319018404908,
-      "op_margin": 2.025,
-      "net_income": 4528000000.0,
-      "total_cash": 9982999552.0,
-      "total_debt": 19278000128.0,
-      "debt_to_equity": 14.804,
-      "rev_growth": 5.7,
-      "eps_growth": -3.3000000000000003,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 2.2929999999999997,
+      "op_margin": 1.7500000000000002,
+      "net_income": 4510000128.0,
+      "total_cash": 16556000256.0,
+      "total_debt": 19318999040.0,
+      "debt_to_equity": 14.704,
+      "rev_growth": 4.3999999999999995,
+      "eps_growth": -1.3,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 122238033920.0,
-      "dividend_yield": 3.29,
-      "per": 16.3,
-      "pbr": 1.01
+      "market_cap": 117285830656.0
     },
     "2270.T": {
       "ticker": "2270.T",
       "name": "MEGMILK SNOW BRAND Co.,Ltd.",
-      "eps": 524.77,
-      "bps": 4058.929,
+      "eps": 386.11,
+      "bps": 4123.74,
       "dps": 100.0,
-      "roe": 10.10989010989011,
-      "op_margin": 2.3720000000000003,
-      "net_income": 38459998208.0,
-      "total_cash": 9656000512.0,
-      "total_debt": 41513000960.0,
-      "debt_to_equity": 16.788,
-      "rev_growth": 1.7999999999999998,
-      "eps_growth": 75.2,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 16.262999999999998,
+      "op_margin": 2.769,
+      "net_income": 39109001216.0,
+      "total_cash": 7513999872.0,
+      "total_debt": 42325000192.0,
+      "debt_to_equity": 17.064,
+      "rev_growth": 0.2,
+      "eps_growth": 34.5,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 223621218304.0,
-      "dividend_yield": 2.68,
-      "per": 9.1,
-      "pbr": 0.92
+      "market_cap": 194734899200.0
     },
     "2220.T": {
       "ticker": "2220.T",
@@ -2528,107 +2528,107 @@
     "2294.T": {
       "ticker": "2294.T",
       "name": "Kakiyasu Honten Co., Ltd.",
-      "eps": 84.6,
-      "bps": 1617.837,
+      "eps": 83.48,
+      "bps": 1538.16,
       "dps": 85.0,
-      "roe": 5.144694533762058,
-      "op_margin": 1.0199999,
-      "net_income": 811000000.0,
-      "total_cash": 8051999744.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 4.67,
+      "op_margin": 3.4939999999999998,
+      "net_income": 680000000.0,
+      "total_cash": 7036000256.0,
       "total_debt": 0.0,
       "debt_to_equity": null,
-      "rev_growth": -2.8000000000000003,
-      "eps_growth": null,
+      "rev_growth": -2.4,
+      "eps_growth": -89.1,
       "sector": "Consumer Defensive",
       "industry": "Food Distribution",
-      "market_cap": 24868081664.0,
-      "dividend_yield": 3.28,
-      "per": 31.1,
-      "pbr": 1.6
+      "market_cap": 24148910080.0
     },
     "2296.T": {
       "ticker": "2296.T",
       "name": "Itoham Yonekyu Holdings Inc.",
-      "eps": 356.17,
-      "bps": 5178.464,
+      "eps": 317.13,
+      "bps": 5137.86,
       "dps": 155.0,
-      "roe": 6.305732484076433,
-      "op_margin": 3.2329999999999997,
-      "net_income": 19978000384.0,
-      "total_cash": 17293000704.0,
-      "total_debt": 107844001792.0,
-      "debt_to_equity": 36.613,
-      "rev_growth": -5.4,
-      "eps_growth": -3.9,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 6.3020000000000005,
+      "op_margin": 2.5150001,
+      "net_income": 18219999232.0,
+      "total_cash": 18761000960.0,
+      "total_debt": 182440001536.0,
+      "debt_to_equity": 62.432,
+      "rev_growth": 5.2,
+      "eps_growth": -56.10000000000001,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 289995423744.0,
-      "dividend_yield": 3.03,
-      "per": 15.7,
-      "pbr": 0.99
+      "market_cap": 263399211008.0
     },
     "2222.T": {
       "ticker": "2222.T",
       "name": "Kotobuki Spirits Co., Ltd.",
-      "eps": 81.34,
-      "bps": 293.215,
-      "dps": 35.0,
-      "roe": 30.553745928338767,
-      "op_margin": 22.247,
-      "net_income": 12984999936.0,
-      "total_cash": 28810999808.0,
+      "eps": 89.41,
+      "bps": 315.55,
+      "dps": 45.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 30.508999999999997,
+      "op_margin": 24.573999999999998,
+      "net_income": 13585999872.0,
+      "total_cash": 31417999360.0,
       "total_debt": 0.0,
       "debt_to_equity": null,
-      "rev_growth": 10.0,
-      "eps_growth": 18.5,
+      "rev_growth": 11.5,
+      "eps_growth": 22.1,
       "sector": "Consumer Defensive",
       "industry": "Confectioners",
-      "market_cap": 424382005248.0,
-      "dividend_yield": 1.64,
-      "per": 30.7,
-      "pbr": 9.38
+      "market_cap": 429725908992.0
     },
     "2301.T": {
       "ticker": "2301.T",
       "name": "Gakujo Co., Ltd.",
-      "eps": 129.28,
-      "bps": 1096.75,
+      "eps": 149.16,
+      "bps": 1087.72,
       "dps": 75.0,
-      "roe": 13.652173913043478,
-      "op_margin": 31.919999999999998,
-      "net_income": 1744035968.0,
-      "total_cash": 5537959936.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 13.561,
+      "op_margin": 20.993000000000002,
+      "net_income": 1907438976.0,
+      "total_cash": 5737265152.0,
       "total_debt": 0.0,
       "debt_to_equity": null,
-      "rev_growth": 11.5,
-      "eps_growth": 16.1,
+      "rev_growth": 13.5,
+      "eps_growth": 53.300000000000004,
       "sector": "Industrials",
       "industry": "Staffing & Employment Services",
-      "market_cap": 23054069760.0,
-      "dividend_yield": 4.31,
-      "per": 11.5,
-      "pbr": 1.57
+      "market_cap": 20674564096.0
     },
     "2307.T": {
       "ticker": "2307.T",
       "name": "Cross Cat Co., Ltd.",
-      "eps": 107.94,
-      "bps": 461.593,
+      "eps": 109.99,
+      "bps": 499.9,
       "dps": 39.0,
-      "roe": 23.75,
-      "op_margin": 10.441,
-      "net_income": 1534000000.0,
-      "total_cash": 3083000064.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 24.153,
+      "op_margin": 12.054,
+      "net_income": 1572000000.0,
+      "total_cash": 2551000064.0,
       "total_debt": 0.0,
       "debt_to_equity": null,
-      "rev_growth": 17.4,
-      "eps_growth": 8.0,
+      "rev_growth": 9.9,
+      "eps_growth": 10.299999999999999,
       "sector": "Technology",
       "industry": "Software - Application",
-      "market_cap": 14695905280.0,
-      "dividend_yield": 3.71,
-      "per": 9.6,
-      "pbr": 2.28
+      "market_cap": 14255186944.0
     },
     "2325.T": {
       "ticker": "2325.T",
@@ -2696,23 +2696,23 @@
     "2331.T": {
       "ticker": "2331.T",
       "name": "Alsok Co.,Ltd.",
-      "eps": 68.54,
-      "bps": 793.639,
-      "dps": 33.0,
-      "roe": 9.675324675324674,
-      "op_margin": 8.259,
-      "net_income": 34921000960.0,
-      "total_cash": 79586000896.0,
-      "total_debt": 29777999872.0,
-      "debt_to_equity": 6.948,
-      "rev_growth": null,
-      "eps_growth": null,
+      "eps": 107.83,
+      "bps": 813.0,
+      "dps": 35.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 10.0389995,
+      "op_margin": 8.8549994,
+      "net_income": 38871998464.0,
+      "total_cash": 146146000896.0,
+      "total_debt": 57093001216.0,
+      "debt_to_equity": 13.114,
+      "rev_growth": 11.799999999999999,
+      "eps_growth": 50.0,
       "sector": "Industrials",
       "industry": "Security & Protection Services",
-      "market_cap": 584489828352.0,
-      "dividend_yield": 2.74,
-      "per": 15.4,
-      "pbr": 1.49
+      "market_cap": 669907091456.0
     },
     "2359.T": {
       "ticker": "2359.T",
@@ -2923,23 +2923,23 @@
     "2327.T": {
       "ticker": "2327.T",
       "name": "NS Solutions Corporation",
-      "eps": 168.61,
-      "bps": 1510.192,
-      "dps": 87.0,
-      "roe": 11.68141592920354,
-      "op_margin": 9.8629996,
-      "net_income": 30927998976.0,
-      "total_cash": 114954002432.0,
-      "total_debt": 23857000448.0,
-      "debt_to_equity": 8.353,
-      "rev_growth": 13.3,
-      "eps_growth": 1.9,
+      "eps": 177.06,
+      "bps": 1562.83,
+      "dps": 89.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 12.318,
+      "op_margin": 12.159,
+      "net_income": 33681999872.0,
+      "total_cash": 127368003584.0,
+      "total_debt": 30157000704.0,
+      "debt_to_equity": 10.2,
+      "rev_growth": 10.100000000000001,
+      "eps_growth": 39.900000000000006,
       "sector": "Technology",
       "industry": "Information Technology Services",
-      "market_cap": 729363906560.0,
-      "dividend_yield": 2.18,
-      "per": 22.6,
-      "pbr": 2.64
+      "market_cap": 751736127488.0
     },
     "2462.T": {
       "ticker": "2462.T",
@@ -3111,23 +3111,23 @@
     "2353.T": {
       "ticker": "2353.T",
       "name": "NIPPON PARKING DEVELOPMENT Co.,Ltd.",
-      "eps": 15.26,
-      "bps": 63.201,
-      "dps": 9.0,
-      "roe": 29.194630872483216,
-      "op_margin": 23.076000999999998,
-      "net_income": 5236796928.0,
-      "total_cash": 26933000192.0,
-      "total_debt": 22902999040.0,
-      "debt_to_equity": 94.504,
-      "rev_growth": 11.700000000000001,
-      "eps_growth": 30.099999999999998,
+      "eps": 19.25,
+      "bps": 65.01,
+      "dps": 10.0,
+      "dividend_yield": null,
+      "per": null,
+      "pbr": null,
+      "roe": 28.38,
+      "op_margin": 20.919999999999998,
+      "net_income": 5800999936.0,
+      "total_cash": 27517999104.0,
+      "total_debt": 23217999872.0,
+      "debt_to_equity": 93.036,
+      "rev_growth": 14.399999999999999,
+      "eps_growth": 58.4,
       "sector": "Industrials",
       "industry": "Conglomerates",
-      "market_cap": 85078515712.0,
-      "dividend_yield": 3.3,
-      "per": 14.9,
-      "pbr": 4.35
+      "market_cap": 79957737472.0
     },
     "2492.T": {
       "ticker": "2492.T",
