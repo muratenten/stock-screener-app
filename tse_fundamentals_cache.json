@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_updated": "2026-11-29 08:30:57",
+    "last_updated": "2026-12-06 08:56:07",
     "total_tickers": 1327,
     "version": "1.0"
   },
@@ -24,7 +24,7 @@
       "eps_growth": null,
       "sector": "Consumer Cyclical",
       "industry": "Residential Construction",
-      "market_cap": 66440859648.0
+      "market_cap": 57918341120.0
     },
     "1414.T": {
       "ticker": "1414.T",
@@ -45,7 +45,7 @@
       "eps_growth": -16.900000000000002,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 244649623552.0
+      "market_cap": 243847495680.0
     },
     "1301.T": {
       "ticker": "1301.T",
@@ -66,7 +66,7 @@
       "eps_growth": -8.4,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 53676556288.0
+      "market_cap": 53854883840.0
     },
     "1332.T": {
       "ticker": "1332.T",
@@ -87,7 +87,7 @@
       "eps_growth": -21.4,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 330837196800.0
+      "market_cap": 335236202496.0
     },
     "1375.T": {
       "ticker": "1375.T",
@@ -108,7 +108,7 @@
       "eps_growth": 85.2,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 46128570368.0
+      "market_cap": 46846836736.0
     },
     "1605.T": {
       "ticker": "1605.T",
@@ -129,7 +129,7 @@
       "eps_growth": 113.3,
       "sector": "Energy",
       "industry": "Oil & Gas E&P",
-      "market_cap": 3840631898112.0
+      "market_cap": 3942031032320.0
     },
     "1720.T": {
       "ticker": "1720.T",
@@ -150,7 +150,7 @@
       "eps_growth": -28.199999999999996,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 122824572928.0
+      "market_cap": 126865555456.0
     },
     "1417.T": {
       "ticker": "1417.T",
@@ -171,7 +171,7 @@
       "eps_growth": 9.5,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 294085197824.0
+      "market_cap": 312547180544.0
     },
     "1662.T": {
       "ticker": "1662.T",
@@ -192,7 +192,7 @@
       "eps_growth": 143.1,
       "sector": "Energy",
       "industry": "Oil & Gas E&P",
-      "market_cap": 390707085312.0
+      "market_cap": 394547593216.0
     },
     "1518.T": {
       "ticker": "1518.T",
@@ -213,7 +213,7 @@
       "eps_growth": -8.799999999999999,
       "sector": "Industrials",
       "industry": "Conglomerates",
-      "market_cap": 85156831232.0
+      "market_cap": 85344239616.0
     },
     "1377.T": {
       "ticker": "1377.T",
@@ -234,7 +234,7 @@
       "eps_growth": -37.0,
       "sector": "Consumer Defensive",
       "industry": "Farm Products",
-      "market_cap": 176016310272.0
+      "market_cap": 172675547136.0
     },
     "1663.T": {
       "ticker": "1663.T",
@@ -255,7 +255,7 @@
       "eps_growth": 18.6,
       "sector": "Utilities",
       "industry": "Utilities - Regulated Gas",
-      "market_cap": 100059168768.0
+      "market_cap": 101661818880.0
     },
     "1515.T": {
       "ticker": "1515.T",
@@ -276,7 +276,7 @@
       "eps_growth": -13.200000000000001,
       "sector": "Basic Materials",
       "industry": "Copper",
-      "market_cap": 183690149888.0
+      "market_cap": 180601061376.0
     },
     "1721.T": {
       "ticker": "1721.T",
@@ -297,7 +297,7 @@
       "eps_growth": 29.9,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 615193837568.0
+      "market_cap": 656168714240.0
     },
     "1762.T": {
       "ticker": "1762.T",
@@ -318,7 +318,7 @@
       "eps_growth": 32.5,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 160513130496.0
+      "market_cap": 149371224064.0
     },
     "1429.T": {
       "ticker": "1429.T",
@@ -339,12 +339,12 @@
       "eps_growth": 13.5,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 23572934656.0
+      "market_cap": 24344762368.0
     },
     "1719.T": {
       "ticker": "1719.T",
       "name": "Hazama Ando Corporation",
-      "eps": 171.44,
+      "eps": 175.9,
       "bps": 1404.48,
       "dps": 84.0,
       "dividend_yield": null,
@@ -360,7 +360,7 @@
       "eps_growth": 118.0,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 279428661248.0
+      "market_cap": 278722248704.0
     },
     "1433.T": {
       "ticker": "1433.T",
@@ -381,7 +381,7 @@
       "eps_growth": null,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 9944902656.0
+      "market_cap": 9980388352.0
     },
     "1379.T": {
       "ticker": "1379.T",
@@ -402,7 +402,7 @@
       "eps_growth": null,
       "sector": "Consumer Defensive",
       "industry": "Farm Products",
-      "market_cap": 69051801600.0
+      "market_cap": 69271609344.0
     },
     "1766.T": {
       "ticker": "1766.T",
@@ -423,7 +423,7 @@
       "eps_growth": -8.6,
       "sector": "Real Estate",
       "industry": "Real Estate Services",
-      "market_cap": 150417326080.0
+      "market_cap": 150195306496.0
     },
     "1333.T": {
       "ticker": "1333.T",
@@ -444,7 +444,7 @@
       "eps_growth": -39.800000000000004,
       "sector": "Consumer Defensive",
       "industry": "Packaged Foods",
-      "market_cap": 176000647168.0
+      "market_cap": 176225517568.0
     },
     "1786.T": {
       "ticker": "1786.T",
@@ -465,7 +465,7 @@
       "eps_growth": -36.5,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 40848306176.0
+      "market_cap": 41106026496.0
     },
     "1780.T": {
       "ticker": "1780.T",
@@ -486,7 +486,7 @@
       "eps_growth": -8.6,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 27404482560.0
+      "market_cap": 28105549824.0
     },
     "1773.T": {
       "ticker": "1773.T",
@@ -528,7 +528,7 @@
       "eps_growth": -19.400000000000002,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 2122710122496.0
+      "market_cap": 2168785862656.0
     },
     "1833.T": {
       "ticker": "1833.T",
@@ -549,7 +549,7 @@
       "eps_growth": -37.8,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 188863578112.0
+      "market_cap": 192095092736.0
     },
     "1803.T": {
       "ticker": "1803.T",
@@ -570,7 +570,7 @@
       "eps_growth": 50.5,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 1438492524544.0
+      "market_cap": 1491233931264.0
     },
     "1808.T": {
       "ticker": "1808.T",
@@ -591,7 +591,7 @@
       "eps_growth": 26.200000000000003,
       "sector": "Consumer Cyclical",
       "industry": "Residential Construction",
-      "market_cap": 674671230976.0
+      "market_cap": 670300569600.0
     },
     "1802.T": {
       "ticker": "1802.T",
@@ -612,7 +612,7 @@
       "eps_growth": -3.5000000000000004,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 2268286156800.0
+      "market_cap": 2371109519360.0
     },
     "1813.T": {
       "ticker": "1813.T",
@@ -633,7 +633,7 @@
       "eps_growth": 104.4,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 38655373312.0
+      "market_cap": 40246444032.0
     },
     "1814.T": {
       "ticker": "1814.T",
@@ -654,7 +654,7 @@
       "eps_growth": 44.4,
       "sector": "Real Estate",
       "industry": "Real Estate - Development",
-      "market_cap": 40952078336.0
+      "market_cap": 41357545472.0
     },
     "1801.T": {
       "ticker": "1801.T",
@@ -675,7 +675,7 @@
       "eps_growth": 52.1,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 1819739029504.0
+      "market_cap": 1872709550080.0
     },
     "1871.T": {
       "ticker": "1871.T",
@@ -696,7 +696,7 @@
       "eps_growth": -11.600000000000001,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 111911477248.0
+      "market_cap": 114957647872.0
     },
     "1852.T": {
       "ticker": "1852.T",
@@ -717,7 +717,7 @@
       "eps_growth": -5.0,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 70683107328.0
+      "market_cap": 70125920256.0
     },
     "1879.T": {
       "ticker": "1879.T",
@@ -738,7 +738,7 @@
       "eps_growth": 67.60000000000001,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 119844659200.0
+      "market_cap": 122710638592.0
     },
     "1887.T": {
       "ticker": "1887.T",
@@ -759,7 +759,7 @@
       "eps_growth": 21.7,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 39419842560.0
+      "market_cap": 39739031552.0
     },
     "1860.T": {
       "ticker": "1860.T",
@@ -780,7 +780,7 @@
       "eps_growth": 35.6,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 417182515200.0
+      "market_cap": 427993366528.0
     },
     "1815.T": {
       "ticker": "1815.T",
@@ -798,10 +798,10 @@
       "total_debt": 89966002176.0,
       "debt_to_equity": 115.982,
       "rev_growth": 4.7,
-      "eps_growth": 18192.123,
+      "eps_growth": -23.5,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 60232396800.0
+      "market_cap": 62521114624.0
     },
     "1861.T": {
       "ticker": "1861.T",
@@ -822,7 +822,7 @@
       "eps_growth": 48.3,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 201307029504.0
+      "market_cap": 205028671488.0
     },
     "1878.T": {
       "ticker": "1878.T",
@@ -843,7 +843,7 @@
       "eps_growth": 59.699999999999996,
       "sector": "Real Estate",
       "industry": "Real Estate - Diversified",
-      "market_cap": 1067183243264.0
+      "market_cap": 1067834933248.0
     },
     "1882.T": {
       "ticker": "1882.T",
@@ -864,7 +864,7 @@
       "eps_growth": -64.3,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 71330963456.0
+      "market_cap": 70214967296.0
     },
     "1820.T": {
       "ticker": "1820.T",
@@ -885,7 +885,7 @@
       "eps_growth": 39.7,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 219936489472.0
+      "market_cap": 221950263296.0
     },
     "1835.T": {
       "ticker": "1835.T",
@@ -906,7 +906,7 @@
       "eps_growth": -18.2,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 135206371328.0
+      "market_cap": 137789931520.0
     },
     "1885.T": {
       "ticker": "1885.T",
@@ -927,28 +927,28 @@
       "eps_growth": 30.8,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 178233835520.0
+      "market_cap": 188241608704.0
     },
     "1873.T": {
       "ticker": "1873.T",
       "name": "Nihon House Holdings Co., Ltd.",
-      "eps": 90.25,
-      "bps": 560.98,
+      "eps": 90.35,
+      "bps": 635.71,
       "dps": 12.0,
       "dividend_yield": null,
       "per": null,
       "pbr": null,
-      "roe": 6.903,
-      "op_margin": 8.3859995,
-      "net_income": 1499000064.0,
-      "total_cash": 5229000192.0,
-      "total_debt": 9450999808.0,
-      "debt_to_equity": 41.772,
-      "rev_growth": 9.0,
-      "eps_growth": null,
+      "roe": 17.392,
+      "op_margin": 7.269,
+      "net_income": 4084999936.0,
+      "total_cash": 13964000256.0,
+      "total_debt": 3796999936.0,
+      "debt_to_equity": 15.054,
+      "rev_growth": -2.6,
+      "eps_growth": 456.50000000000006,
       "sector": "Consumer Cyclical",
       "industry": "Residential Construction",
-      "market_cap": 13079408640.0
+      "market_cap": 13119407104.0
     },
     "1870.T": {
       "ticker": "1870.T",
@@ -969,7 +969,7 @@
       "eps_growth": -41.0,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 94636163072.0
+      "market_cap": 93348601856.0
     },
     "1888.T": {
       "ticker": "1888.T",
@@ -990,7 +990,7 @@
       "eps_growth": 101.2,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 44510040064.0
+      "market_cap": 45530324992.0
     },
     "1893.T": {
       "ticker": "1893.T",
@@ -1011,7 +1011,7 @@
       "eps_growth": 27.400000000000002,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 351460884480.0
+      "market_cap": 366747648000.0
     },
     "1898.T": {
       "ticker": "1898.T",
@@ -1032,7 +1032,7 @@
       "eps_growth": 8.0,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 52801613824.0
+      "market_cap": 53498302464.0
     },
     "1899.T": {
       "ticker": "1899.T",
@@ -1053,7 +1053,7 @@
       "eps_growth": 19.8,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 73189679104.0
+      "market_cap": 73754533888.0
     },
     "1925.T": {
       "ticker": "1925.T",
@@ -1074,7 +1074,7 @@
       "eps_growth": 8.7,
       "sector": "Real Estate",
       "industry": "Real Estate - Development",
-      "market_cap": 2869708193792.0
+      "market_cap": 2855458832384.0
     },
     "1911.T": {
       "ticker": "1911.T",
@@ -1095,7 +1095,7 @@
       "eps_growth": -37.9,
       "sector": "Consumer Cyclical",
       "industry": "Residential Construction",
-      "market_cap": 711290912768.0
+      "market_cap": 671740657664.0
     },
     "1934.T": {
       "ticker": "1934.T",
@@ -1116,7 +1116,7 @@
       "eps_growth": 53.800000000000004,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 173704183808.0
+      "market_cap": 179063717888.0
     },
     "1929.T": {
       "ticker": "1929.T",
@@ -1137,7 +1137,7 @@
       "eps_growth": 28.1,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 48434147328.0
+      "market_cap": 49102778368.0
     },
     "1928.T": {
       "ticker": "1928.T",
@@ -1158,7 +1158,7 @@
       "eps_growth": -2.4,
       "sector": "Consumer Cyclical",
       "industry": "Residential Construction",
-      "market_cap": 2245420908544.0
+      "market_cap": 2189009879040.0
     },
     "1926.T": {
       "ticker": "1926.T",
@@ -1176,10 +1176,10 @@
       "total_debt": 2024000000.0,
       "debt_to_equity": 2.266,
       "rev_growth": 8.6,
-      "eps_growth": 39.800000000000004,
+      "eps_growth": 47.9,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 166741147648.0
+      "market_cap": 171176624128.0
     },
     "1961.T": {
       "ticker": "1961.T",
@@ -1200,7 +1200,7 @@
       "eps_growth": 57.099999999999994,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 386098692096.0
+      "market_cap": 400387375104.0
     },
     "1938.T": {
       "ticker": "1938.T",
@@ -1221,7 +1221,7 @@
       "eps_growth": 62.7,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 65648594944.0
+      "market_cap": 70215450624.0
     },
     "1951.T": {
       "ticker": "1951.T",
@@ -1242,7 +1242,7 @@
       "eps_growth": 31.2,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 496765894656.0
+      "market_cap": 529004986368.0
     },
     "1950.T": {
       "ticker": "1950.T",
@@ -1263,7 +1263,7 @@
       "eps_growth": 82.1,
       "sector": "Industrials",
       "industry": "Infrastructure Operations",
-      "market_cap": 219540668416.0
+      "market_cap": 229259919360.0
     },
     "1959.T": {
       "ticker": "1959.T",
@@ -1284,7 +1284,7 @@
       "eps_growth": 79.10000000000001,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 538286227456.0
+      "market_cap": 548829757440.0
     },
     "1944.T": {
       "ticker": "1944.T",
@@ -1305,7 +1305,7 @@
       "eps_growth": 38.4,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 976552263680.0
+      "market_cap": 1033793306624.0
     },
     "1945.T": {
       "ticker": "1945.T",
@@ -1326,7 +1326,7 @@
       "eps_growth": 43.4,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 61733433344.0
+      "market_cap": 63755849728.0
     },
     "1963.T": {
       "ticker": "1963.T",
@@ -1347,7 +1347,7 @@
       "eps_growth": 277.7,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 476646965248.0
+      "market_cap": 502791110656.0
     },
     "1942.T": {
       "ticker": "1942.T",
@@ -1368,7 +1368,7 @@
       "eps_growth": 18.8,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 950712860672.0
+      "market_cap": 992108806144.0
     },
     "1939.T": {
       "ticker": "1939.T",
@@ -1389,7 +1389,7 @@
       "eps_growth": 62.4,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 115382788096.0
+      "market_cap": 120593014784.0
     },
     "1930.T": {
       "ticker": "1930.T",
@@ -1410,7 +1410,7 @@
       "eps_growth": 176.29999999999998,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 38827741184.0
+      "market_cap": 42927906816.0
     },
     "1941.T": {
       "ticker": "1941.T",
@@ -1431,7 +1431,7 @@
       "eps_growth": 37.4,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 275362480128.0
+      "market_cap": 286482857984.0
     },
     "1952.T": {
       "ticker": "1952.T",
@@ -1452,7 +1452,7 @@
       "eps_growth": 9.0,
       "sector": "Industrials",
       "industry": "Building Products & Equipment",
-      "market_cap": 136487567360.0
+      "market_cap": 143304032256.0
     },
     "1946.T": {
       "ticker": "1946.T",
@@ -1473,7 +1473,7 @@
       "eps_growth": -38.7,
       "sector": "Industrials",
       "industry": "Engineering & Construction",
-      "market_cap": 168346222592.0
+      "market_cap": 175076343808.0
     },
     "1968.T": {
       "ticker": "1968.T",
@@ -1515,7 +1515,7 @@
       "eps_growth": 5.8999999999999995,
       "sector": "Industrials",
       "industry": "Specialty Industrial Machinery",
-      "market_cap": 25726294016.0
+      "market_cap": 26040455168.0
     },
     "1975.T": {
       "ticker": "1975.T",
