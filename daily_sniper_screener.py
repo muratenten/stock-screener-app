@@ -190,7 +190,8 @@ def warm_up_cache(force=False):
     """Pre-warm and refresh stock cache in background on server start or scheduled routine."""
     try:
         tickers, fund_cache, jp_names = load_tickers_and_fundamentals()
-        get_or_fetch_stock_data(tickers, fund_cache, jp_names, pbr_max=1.0, force_refresh=force)
+        # Use a 1.35 PBR buffer when caching so historical backfill days remain accurate even if price rises slightly above PBR 1.0
+        get_or_fetch_stock_data(tickers, fund_cache, jp_names, pbr_max=1.35, force_refresh=force)
         import gc
         gc.collect()
     except Exception as e:
@@ -265,6 +266,7 @@ def get_or_fetch_stock_data(tickers, fund_cache, jp_names, pbr_max=1.0, force_re
             if df is not None and not df.empty and len(df) >= 120:
                 close = df['Close'].dropna()
                 c_last = float(close.iloc[-1])
+                dates_int = np.array([int(d.strftime('%Y%m%d')) for d in close.index], dtype=np.int32)
                 
                 # Check PBR
                 c_data = fund_cache.get(ticker, {})
@@ -281,6 +283,7 @@ def get_or_fetch_stock_data(tickers, fund_cache, jp_names, pbr_max=1.0, force_re
                 
                 return ticker, {
                     'close': close,
+                    'dates_int': dates_int,
                     'last_price': c_last,
                     'pbr': calc_pbr,
                     'bps': bps,
@@ -347,15 +350,58 @@ def scan_target_patterns(
     strategy_name="中短期リバウンド",
     use_dtw=True,
     dtw_window=5,
-    latest_market_date="---"
+    latest_market_date="---",
+    end_date_str=None,
+    pbr_max=None
 ):
-    """Scan targets with specific pattern matching window and threshold."""
+    """Scan targets with specific pattern matching window and threshold.
+    When end_date_str (YYYY-MM-DD) is provided, slice each stock's history up to that date
+    so historical missing days can be backfilled using the exact same scanner logic.
+    """
     global _CACHED_DATES
     matched_stocks = []
+    end_date_int = int(end_date_str.replace("-", "")) if end_date_str else None
     
     for ticker, info in targets.items():
         raw_close = stock_data[ticker]
         close = raw_close if isinstance(raw_close, np.ndarray) else (raw_close.to_numpy(dtype=np.float32) if hasattr(raw_close, 'to_numpy') else np.array(raw_close, dtype=np.float32))
+        eff_price = info['last_price']
+        eff_pbr = info['pbr']
+        eff_market_date = latest_market_date
+
+        if end_date_int is not None:
+            dates_int = info.get('dates_int')
+            if dates_int is not None and len(dates_int) == len(close):
+                cut_idx = int(np.searchsorted(dates_int, end_date_int, side='right'))
+                if cut_idx == 0:
+                    continue
+                close = close[:cut_idx]
+                actual_dt_int = int(dates_int[cut_idx - 1])
+                eff_market_date = f"{actual_dt_int // 10000:04d}/{(actual_dt_int % 10000) // 100:02d}/{actual_dt_int % 100:02d}"
+            elif hasattr(raw_close, 'index'):
+                date_ints = np.array([int(d.strftime('%Y%m%d')) for d in raw_close.index], dtype=np.int32)
+                cut_idx = int(np.searchsorted(date_ints, end_date_int, side='right'))
+                if cut_idx == 0:
+                    continue
+                close = close[:cut_idx]
+                actual_dt_int = int(date_ints[cut_idx - 1])
+                eff_market_date = f"{actual_dt_int // 10000:04d}/{(actual_dt_int % 10000) // 100:02d}/{actual_dt_int % 100:02d}"
+            elif _CACHED_DATES and len(_CACHED_DATES) == len(close):
+                date_ints = [int(d.replace("/", "")) for d in _CACHED_DATES]
+                import bisect
+                cut_idx = bisect.bisect_right(date_ints, end_date_int)
+                if cut_idx == 0:
+                    continue
+                close = close[:cut_idx]
+                eff_market_date = _CACHED_DATES[cut_idx - 1]
+            eff_price = float(close[-1])
+            bps = info.get('bps')
+            if bps and bps > 0:
+                eff_pbr = eff_price / bps
+            if pbr_max is not None and pbr_max > 0:
+                if eff_pbr is None or eff_pbr >= pbr_max:
+                    continue
+
         total_len = len(close)
         
         if total_len < n_match + 80:
@@ -455,14 +501,14 @@ def scan_target_patterns(
                         'ticker': ticker,
                         'name': info['name'],
                         'sector': info['sector'],
-                        'last_price': info['last_price'],
-                        'pbr': info['pbr'],
+                        'last_price': eff_price,
+                        'pbr': eff_pbr,
                         'win_rate': win_rate,
                         'win_count': win_count,
                         'sample_count': len(valid_rets),
                         'min_ret': min_ret,
                         'avg_ret': avg_ret,
-                        'market_date': latest_market_date,
+                        'market_date': eff_market_date,
                         'strategy_key': strategy_key,
                         'strategy_name': strategy_name,
                         'hold_days': future_day,
@@ -666,11 +712,6 @@ def run_sniper_screening(
             )
             if send_push:
                 send_line_message(result_message, target_user_id=target_user_id)
-
-    import gc
-    gc.collect()
-
-    return sniped_stocks, result_message
 
     import gc
     gc.collect()
