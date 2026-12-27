@@ -355,16 +355,23 @@ def build_weekly_premium_msg(weekly_result: Dict, user_name: str = "会員") -> 
             sector_str = s.get("sector") or "プライム"
             hit_dates_disp = ", ".join(d[5:].replace("-", "/") for d in s.get("hit_dates", []))
             strat_disp = " / ".join(s.get("strategies", []))
-            hold_days = s.get("hold_days", 15)
+            hit_days_cnt = int(s.get("hit_days_count", 2))
+            rank_tag = f"【特選 / 週{hit_days_cnt}日ヒット】" if hit_days_cnt >= 3 else f"【継続 / 週{hit_days_cnt}日ヒット】"
 
+            msg += f"{rank_tag}\n"
             msg += f"【銘柄】{s['name']}（{ticker_str}）\n"
             msg += f"【業種】{sector_str}（PBR {pbr_disp}）\n"
             msg += f"【直近株価】{price_str}\n"
-            msg += f"【継続検知】先週 {s['hit_days_count']}営業日ヒット（{hit_dates_disp}）\n"
+            msg += f"【検知日】{hit_dates_disp}\n"
             msg += f"【該当戦略】{strat_disp}\n"
             msg += f"【過去検証】類似{s['sample_count']}局面中{s['win_count']}回上昇（勝率{s['win_rate']:.0f}% / 平均+{s['avg_ret']:.1f}%）\n"
-            msg += f"【保有目安】{hold_days}営業日程度 / 損切り目安: -4.5%\n"
+            msg += "【推奨利確】+6.0% 指値（長期化時は +4%→+1% 段階撤退も有効）\n"
+            msg += "【損切り目安】終値 -20.0%（翌朝成行・パニック耐性重視）\n"
             msg += "─────────────────\n"
+
+        msg += "\n[運用目安]\n"
+        msg += "・月曜購入→+6.0%売り指値（3年検証: 勝率85.4% / PF 2.16 / 平均約35日）\n"
+        msg += "・資金枠を絞る場合は【特選】（3日以上ヒット）を優先\n"
 
     msg += "\nWebアプリ（チャート・過去検証）:\n"
     msg += "https://zenstock-screener.web.app/"
@@ -398,7 +405,9 @@ def build_weekly_free_msg(weekly_result: Dict, user_name: str = "会員") -> str
             f"{int(price // 500 * 500):,}円〜{int((price // 500 + 1) * 500):,}円台"
             if price else "プライム価格帯"
         )
-        msg += f"【銘柄候補 #{idx}】[プレミアム限定 / {s['hit_days_count']}日連続・複数日検知]\n"
+        hit_days_cnt = int(s.get("hit_days_count", 2))
+        tier_tag = f"【特選 / 週{hit_days_cnt}日ヒット】" if hit_days_cnt >= 3 else f"週{hit_days_cnt}日ヒット"
+        msg += f"【銘柄候補 #{idx}】[プレミアム限定 / {tier_tag}]\n"
         msg += f"【業種】{sector_str}\n"
         msg += f"【株価帯】{p_bracket}（PBR {pbr_disp}）\n"
         msg += f"【過去検証】平均上昇 +{s['avg_ret']:.1f}% / 勝率 {s['win_rate']:.0f}%\n"

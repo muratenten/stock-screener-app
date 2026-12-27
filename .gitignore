@@ -7,6 +7,7 @@ scratch/
 virtual_portfolio*.json
 user_preferences.json
 daily_sniper_history.json
+nov4_quant_performance_report.pdf
 *.pkl
 !screener_price_cache.pkl
 *.so
