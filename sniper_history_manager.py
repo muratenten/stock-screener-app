@@ -365,12 +365,13 @@ def build_weekly_premium_msg(weekly_result: Dict, user_name: str = "会員") -> 
             msg += f"【検知日】{hit_dates_disp}\n"
             msg += f"【該当戦略】{strat_disp}\n"
             msg += f"【過去検証】類似{s['sample_count']}局面中{s['win_count']}回上昇（勝率{s['win_rate']:.0f}% / 平均+{s['avg_ret']:.1f}%）\n"
-            msg += "【推奨利確】+6.0% 指値（長期化時は +4%→+1% 段階撤退も有効）\n"
-            msg += "【損切り目安】終値 -20.0%（翌朝成行・パニック耐性重視）\n"
             msg += "─────────────────\n"
 
-        msg += "\n[運用目安]\n"
-        msg += "・月曜購入→+6.0%売り指値（3年検証: 勝率85.4% / PF 2.16 / 平均約35日）\n"
+        msg += "\n[推奨売買ルール（全銘柄共通）]\n"
+        msg += "・買い: 月曜の日中〜大引け\n"
+        msg += "・利確目安: +6.0% 指値（長期化時は +4%→+1% 段階撤退も有効）\n"
+        msg += "・損切り目安: 終値 -20.0%（翌朝成行・パニック耐性重視）\n"
+        msg += "・3年検証: 勝率85.4% / PF 2.16 / 平均保有 約35日\n"
         msg += "・資金枠を絞る場合は【特選】（3日以上ヒット）を優先\n"
 
     msg += "\nWebアプリ（チャート・過去検証）:\n"
@@ -406,7 +407,7 @@ def build_weekly_free_msg(weekly_result: Dict, user_name: str = "会員") -> str
             if price else "プライム価格帯"
         )
         hit_days_cnt = int(s.get("hit_days_count", 2))
-        tier_tag = f"【特選 / 週{hit_days_cnt}日ヒット】" if hit_days_cnt >= 3 else f"週{hit_days_cnt}日ヒット"
+        tier_tag = f"特選・週{hit_days_cnt}日ヒット" if hit_days_cnt >= 3 else f"週{hit_days_cnt}日ヒット"
         msg += f"【銘柄候補 #{idx}】[プレミアム限定 / {tier_tag}]\n"
         msg += f"【業種】{sector_str}\n"
         msg += f"【株価帯】{p_bracket}（PBR {pbr_disp}）\n"
