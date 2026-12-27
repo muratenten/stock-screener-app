@@ -6,6 +6,7 @@ __pycache__/
 scratch/
 virtual_portfolio*.json
 user_preferences.json
+daily_sniper_history.json
 *.pkl
 !screener_price_cache.pkl
 *.so

@@ -28,6 +28,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(BASE_DIR)
 import threading
 import sniper_position_manager as spm
+import sniper_history_manager as shm
 from daily_sniper_screener import run_sniper_screening, send_line_message, warm_up_cache
 
 app = FastAPI(title="ZenStock LINE Bot & LIFF")
@@ -428,72 +429,62 @@ def build_free_sniper_msg(sniped_stocks, user_name="会員", n_match=80, future_
     msg += "https://stock-screener-app-crrzltcyekqdt7uulhgpaa.streamlit.app/?source=line"
     return msg.strip()
 
-def broadcast_morning_sniper_routine(force=False):
-    """Execute morning screening and push to all registered active subscribers with tier-based messages."""
-    add_log("🌅 [MORNING ROUTINE] Starting morning sniper routine...")
-    prefs = load_all_preferences(force_refresh_firestore=True)
-    active_subscribers = {uid: u for uid, u in prefs.items() if u.get("active", True)}
-    
-    if not active_subscribers:
-        add_log("⚠️ [MORNING ROUTINE] No active subscribers found.")
-        return 0, "配信対象の登録者がいません。"
-        
-    add_log(f"🎯 [MORNING ROUTINE] Target subscribers: {len(active_subscribers)} people")
-    
-    # Run screening with golden dual mode: 50d5d8% (PF 3.01) + 80d15d7% (PF 2.83)
-    sniped_stocks, raw_msg = run_sniper_screening(
+def record_daily_sniper_silent(today_str: str):
+    """Run daily 10:00 AM JST scan silently (no LINE push) and persist hits to Firestore."""
+    add_log(f"📝 [DAILY SILENT SCAN] Running background scan for {today_str} (no LINE notification)...")
+    sniped_stocks, _ = run_sniper_screening(
         dual_mode=True,
         pbr_max=1.0,
         send_push=False,
         is_interactive=False
     )
-    
-    # Record newly sniped stocks into positions store (5d or 15d exit tracking)
-    if sniped_stocks:
-        try:
-            new_pos_count = spm.record_sniper_positions(sniped_stocks)
-            if new_pos_count > 0:
-                add_log(f"🎯 [SNIPER POSITION] Recorded {new_pos_count} new positions for dual exit tracking.")
-        except Exception as e:
-            add_log(f"⚠️ [SNIPER POSITION] Error recording positions: {e}")
+    shm.record_daily_hits(today_str, sniped_stocks, source="live_10am", sync_firestore=True)
+    add_log(f"✅ [DAILY SILENT SCAN] Saved {len(sniped_stocks)} hits for {today_str} to Firestore.")
+    return sniped_stocks
+
+def broadcast_weekly_sniper_routine(force=False, ref_date=None):
+    """Aggregate previous week's >=2 distinct-day hits (auto-backfilling any missing trading days)
+    and broadcast every Monday at 10:00 AM JST to active subscribers."""
+    add_log("📅 [WEEKLY ROUTINE] Starting Monday 10:00 weekly multi-hit aggregation...")
+    prefs = load_all_preferences(force_refresh_firestore=True)
+    active_subscribers = {uid: u for uid, u in prefs.items() if u.get("active", True)}
+
+    if not active_subscribers:
+        add_log("⚠️ [WEEKLY ROUTINE] No active subscribers found.")
+        return 0, "配信対象の登録者がいません。"
+
+    weekly_result = shm.get_weekly_multi_hit_stocks(
+        ref_date=ref_date,
+        min_distinct_days=2,
+        auto_backfill=True,
+        sync_firestore=True
+    )
+    stocks = weekly_result.get("stocks", [])
+    add_log(
+        f"🎯 [WEEKLY ROUTINE] Week {weekly_result.get('week_label')} "
+        f"({weekly_result.get('trading_days_count')} trading days): {len(stocks)} multi-hit stocks -> {len(active_subscribers)} subscribers"
+    )
 
     sent_count = 0
     for uid, uinfo in active_subscribers.items():
         uname = uinfo.get("name", "会員")
         is_prem = is_line_user_premium(uid)
-        
-        if sniped_stocks:
-            if is_prem:
-                p_msg = build_premium_sniper_msg(sniped_stocks, user_name=uname)
-            else:
-                p_msg = build_free_sniper_msg(sniped_stocks, user_name=uname)
+        if is_prem:
+            p_msg = shm.build_weekly_premium_msg(weekly_result, user_name=uname)
         else:
-            p_msg = (
-                f"【ZenStock クオンツ厳選シグナル】\n{uname} 様\n\n"
-                f"本日、東証プライム・PBR 1.0倍未満の厳選基準を満たす銘柄はありません。\n"
-                f"・高回転モメンタム (50d/5d/+8.0% | PF 3.01): 0件\n"
-                f"・中短期リバウンド (80d/15d/+7.0% | PF 2.83): 0件\n\n"
-                f"※ 投資規律に基づき、優位性のない日はエントリーを見送ります。"
-            )
+            p_msg = shm.build_weekly_free_msg(weekly_result, user_name=uname)
 
         ok = send_line_message(p_msg, target_user_id=uid)
         if ok:
             sent_count += 1
         time.sleep(0.3)
-    add_log(f"✅ [MORNING ROUTINE] Delivered to {sent_count} subscribers successfully (Tier-separated)!")
-    
-    # Optional Twitter (X) automated broadcast
-    try:
-        import twitter_bot
-        t_res = twitter_bot.post_morning_tweet(sniped_stocks, latest_market_date=latest_date)
-        if t_res.get("status") == "success":
-            add_log(f"🐦 [TWITTER] Posted morning quant signal tweet (ID: {t_res.get('tweet_id')})")
-        elif t_res.get("status") == "error":
-            add_log(f"⚠️ [TWITTER] Tweet error: {t_res.get('response') or t_res.get('message')}")
-    except Exception as te:
-        add_log(f"⚠️ [TWITTER] Failed to post tweet: {te}")
 
-    return sent_count, f"{sent_count}名に朝の通知を配信しました。"
+    add_log(f"✅ [WEEKLY ROUTINE] Delivered Monday weekly list to {sent_count} subscribers!")
+    return sent_count, f"{sent_count}名に月曜週間厳選リストを配信しました。"
+
+def broadcast_morning_sniper_routine(force=False):
+    """Backward-compatible wrapper now routing to Monday weekly multi-hit broadcast."""
+    return broadcast_weekly_sniper_routine(force=force)
 
 def broadcast_noon_exit_routine(force=False, test_user_id=None):
     """
@@ -618,38 +609,39 @@ def run_and_push_sniper_for_user(target_user_id: str, match_days: int = 80, hold
 def _morning_scheduler_loop():
     last_run_date = ""
     last_warmup_date = ""
-    last_noon_date = ""
-    add_log("⏰ Morning & Noon Routine Scheduler background loop started.")
+    add_log("⏰ Weekly Monday 10:00 Broadcast + Daily Silent History Recorder Scheduler started.")
     import datetime
     while True:
         try:
             now_utc = datetime.datetime.now(datetime.timezone.utc)
             now_jst = now_utc + datetime.timedelta(hours=9)
-            
-            # Weekday check: Monday (0) to Friday (4)
-            is_weekday = now_jst.weekday() < 5
+
+            today_date = now_jst.date()
             today_str = now_jst.strftime("%Y-%m-%d")
-            
-            # 1. Pre-warm & refresh cache at 09:55 AM JST on weekdays (5 mins before broadcast)
-            if is_weekday and now_jst.hour == 9 and now_jst.minute == 55:
+            is_weekday = now_jst.weekday() < 5
+            is_monday = now_jst.weekday() == 0
+            is_tse_open = spm.is_trading_day(today_date)
+
+            # 1. Pre-warm & refresh cache at 09:55-09:59 JST on weekdays (before 10:00 task)
+            if is_weekday and now_jst.hour == 9 and 55 <= now_jst.minute <= 59:
                 if last_warmup_date != today_str:
                     last_warmup_date = today_str
-                    add_log("🌅 [SCHEDULER 09:55] Running pre-broadcast cache refresh with latest market data...")
+                    add_log("🌅 [SCHEDULER 09:55] Refreshing market price cache...")
                     warm_up_cache(force=True)
 
-            # 2. Trigger morning screening broadcast at 10:00 AM JST on weekdays
-            if is_weekday and now_jst.hour == 10 and now_jst.minute == 0:
+            # 2. 10:00-10:15 JST window (prevents 1-minute miss during cache refresh/GC):
+            #    - On TSE trading days: silently record daily hits to Firestore (no LINE push)
+            #    - On Mondays (even if Monday is a national holiday): broadcast last week's >=2-day hits!
+            if is_weekday and now_jst.hour == 10 and 0 <= now_jst.minute <= 15:
                 if last_run_date != today_str:
                     last_run_date = today_str
-                    broadcast_morning_sniper_routine()
+                    if is_tse_open:
+                        record_daily_sniper_silent(today_str)
+                    if is_monday:
+                        add_log("📅 [SCHEDULER MON 10:00] Sending weekly >=2-day multi-hit summary...")
+                        broadcast_weekly_sniper_routine(ref_date=today_date)
 
-            # 3. Trigger 3-week exit signal broadcast at 12:00 PM JST on weekdays (after morning session close)
-            if is_weekday and now_jst.hour == 12 and now_jst.minute == 0:
-                if last_noon_date != today_str:
-                    last_noon_date = today_str
-                    add_log("🕛 [SCHEDULER 12:00] Triggering 3-week sniper exit signal broadcast...")
-                    broadcast_noon_exit_routine()
-                    
+            # Note: Daily 12:00 PM noon exit broadcast & X auto-posting are intentionally disabled per weekly-only schedule.
             time.sleep(30)
         except Exception as e:
             add_log(f"❌ Scheduler loop error: {e}")
@@ -796,7 +788,7 @@ def api_save_pref(payload: dict):
         f"・上昇閾値: +{thresh:.1f}%\n"
         f"・対象: 東証プライム / {pbr_label}\n"
         f"─────────────────\n"
-        f"毎営業日 10:00 JST にこの条件で自動検知して通知します。"
+        f"手動スキャン時の初期条件に反映しました。（自動定期配信は毎週月曜10:00の週間厳選リストになります）"
     )
     send_line_message(save_msg, target_user_id=user_id)
     return {"status": "saved"}
@@ -837,6 +829,15 @@ def api_trigger_morning(background_tasks: BackgroundTasks, force: bool = False):
     add_log("📢 Manual morning broadcast triggered via API")
     background_tasks.add_task(broadcast_morning_sniper_routine, force=force)
     return {"status": "broadcast_queued", "force": force}
+
+@app.get("/api/weekly_hits")
+def api_weekly_hits(auto_backfill: bool = False):
+    """Inspect previous week's >=2 distinct-day hits (optionally triggering backfill)."""
+    return shm.get_weekly_multi_hit_stocks(
+        min_distinct_days=2,
+        auto_backfill=auto_backfill,
+        sync_firestore=True
+    )
 
 @app.get("/api/sniper_positions")
 def api_sniper_positions():
@@ -1095,8 +1096,8 @@ async def stripe_webhook(request: Request):
                 send_line_message(
                     "🎉 プレミアムプランへのご登録ありがとうございます！\n\n"
                     "👑 PCアプリ（過去チャート無制限検証・類似連動全解放）および\n"
-                    "📱 毎朝のクオンツ厳選速報（銘柄名フル開示）がすべてアンロックされました！\n\n"
-                    "平日の毎朝10:00に、条件合致した銘柄名を完全開示でお届けします。お楽しみに！",
+                    "📱 毎週月曜10:00の週間クオンツ厳選リスト（銘柄名フル開示）がすべてアンロックされました！\n\n"
+                    "毎週月曜10:00に、先週2営業日以上ヒットした厳選銘柄名を完全開示でお届けします。お楽しみに！",
                     target_user_id=target_line_uid
                 )
 
@@ -1176,7 +1177,7 @@ async def line_webhook(request: Request, background_tasks: BackgroundTasks, x_li
             welcome_msg = (
                 f"こんにちは、{user_name}さん！\n"
                 f"ZenStock クオンツ厳選Botへようこそ。\n\n"
-                f"平日の毎朝 10:00 に、東証プライム全社からバックテストPF 3.01を誇る【クオンツ厳選銘柄】を自動配信します。\n\n"
+                f"毎週月曜 10:00 に、先週2営業日以上シグナルが継続した【クオンツ厳選銘柄リスト】を自動配信します。\n\n"
                 f"「スキャン」と送信すると、今すぐリアルタイムスクリーニングも実行できます！"
             )
             if reply_token:
@@ -1214,7 +1215,7 @@ async def line_webhook(request: Request, background_tasks: BackgroundTasks, x_li
                 reply_line_message(
                     reply_token,
                     "メッセージありがとうございます！🎯\n"
-                    "平日毎朝 10:00 の【神シグナル銘柄】自動配信リストに登録されました！\n\n"
+                    "毎週月曜 10:00 の【週間クオンツ厳選リスト】自動配信リストに登録されました！\n\n"
                     "「スキャン」と返信すると、今すぐリアルタイムスクリーニングも試せます。"
                 )
             continue
@@ -1250,16 +1251,16 @@ async def line_webhook(request: Request, background_tasks: BackgroundTasks, x_li
                 f"━━━━━━━━━━━━━━\n" +
                 ("\n".join(lines) if lines else "登録者はいません") +
                 f"\n━━━━━━━━━━━━━━\n"
-                f"※平日毎朝10:00に全員へ自動配信されます。\n"
-                f"「朝通知テスト」と送ると全員へ今すぐテスト配信できます。"
+                f"※毎週月曜10:00に先週2営業日以上ヒット銘柄を全員へ自動配信します。\n"
+                f"「月曜通知テスト」（または「配信テスト」）と送ると全員へ今すぐテスト配信できます。"
             )
             reply_line_message(reply_token, list_msg)
             continue
 
-        # Admin Command: Test Morning Broadcast
-        if user_id == LINE_USER_ID and any(k in text for k in ["朝通知テスト", "一斉配信テスト", "配信テスト"]):
-            reply_line_message(reply_token, "🌅 知人全員への朝通知テスト配信を開始します...")
-            background_tasks.add_task(broadcast_morning_sniper_routine, force=True)
+        # Admin Command: Test Weekly Monday Broadcast
+        if user_id == LINE_USER_ID and any(k in text for k in ["月曜通知テスト", "週間テスト", "朝通知テスト", "一斉配信テスト", "配信テスト"]):
+            reply_line_message(reply_token, "📅 全員への月曜10:00週間リスト配信テストを開始します（欠損営業日があれば自動補完します）...")
+            background_tasks.add_task(broadcast_weekly_sniper_routine, force=True)
             continue
 
         # Admin Command: Test Noon Exit Broadcast
@@ -1289,7 +1290,7 @@ async def line_webhook(request: Request, background_tasks: BackgroundTasks, x_li
                 f"🔗【ZenStock 知人招待リンク】\n\n"
                 f"知人や友人に以下のリンクを共有してください👇\n"
                 f"https://line.me/R/ti/p/@317uxnml\n\n"
-                f"💡 友だち追加するだけで自動登録され、平日毎朝10:00に【神シグナル銘柄】が届くようになります。\n"
+                f"💡 友だち追加するだけで自動登録され、毎週月曜10:00に先週2回以上ヒットした厳選銘柄リストが届くようになります。\n"
                 f"（管理者の村本さんは「知人一覧」と送れば登録者数とメンバーを確認できます）"
             )
             reply_line_message(reply_token, invite_msg)
@@ -1306,7 +1307,7 @@ async def line_webhook(request: Request, background_tasks: BackgroundTasks, x_li
                     continue
                 tier_label = "👑 プレミアム会員" if res.get("tier") == "premium" else "🌱 無料会員"
                 tier_desc = (
-                    "Webアプリのプレミアム権限とLINEが同期されました！\n平日の毎朝10:00に、クオンツ厳選銘柄（銘柄名フル開示）をお届けします。"
+                    "Webアプリのプレミアム権限とLINEが同期されました！\n毎週月曜10:00に、先週複数回ヒットしたクオンツ厳選銘柄（銘柄名フル開示）をお届けします。"
                     if res.get("tier") == "premium" else
                     "WebアカウントとLINEが正常にペアリングされました。\nWebアプリでプレミアムに加入されると、LINE側も自動で銘柄名フル開示に昇格します！"
                 )
@@ -1424,7 +1425,7 @@ async def line_webhook(request: Request, background_tasks: BackgroundTasks, x_li
                 f"・上昇閾値: +{thresh:.1f}%\n"
                 f"・PBR条件: {pbr_label}\n"
                 f"━━━━━━━━━━━━━━\n"
-                f"毎平日 10:00 JST にこの条件で自動検知して通知します。"
+                f"手動スキャン時の初期条件に反映しました。（自動定期配信は毎週月曜10:00の週間厳選リストになります）"
             )
             reply_line_message(reply_token, reply_text)
 
