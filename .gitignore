@@ -8,6 +8,12 @@ virtual_portfolio*.json
 user_preferences.json
 daily_sniper_history.json
 nov4_quant_performance_report.pdf
+fixed6_trade_report.pdf
+fixed6_trades_2024_2026.csv
+fixed6_no_sl_trade_report.pdf
+fixed6_no_sl_trades_2024_2026.csv
+fixed6_sl25_trade_report.pdf
+fixed6_sl25_trades_2024_2026.csv
 *.pkl
 !screener_price_cache.pkl
 *.so

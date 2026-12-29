@@ -1,9 +1,9 @@
 """
 Sniper History Manager
 Persists daily sniper scan hits to Firebase Firestore (and local JSON fallback),
-backfills any missing trading days from the previous week using historical daily prices,
-and aggregates stocks that hit on 2 or more distinct trading days in the previous week
-for the Monday 10:00 AM JST weekly broadcast.
+backfills any missing trading days using historical daily prices,
+and aggregates stocks that hit on 2 or more distinct trading days
+over a recent window (daily rolling 5 trading days or previous Mon-Fri week).
 """
 
 import os
@@ -166,6 +166,26 @@ def record_daily_hits(
     return history
 
 
+def get_recent_trading_days(ref_date: Optional[datetime.date] = None, n_days: int = 5) -> List[str]:
+    """
+    Return up to n_days TSE trading day strings ending on ref_date (inclusive if open),
+    sorted chronologically ascending.
+    """
+    if ref_date is None:
+        ref_date = get_jst_now().date()
+
+    days: List[str] = []
+    cur = ref_date
+    for _ in range(max(n_days * 4, 30)):
+        if spm.is_trading_day(cur):
+            days.append(cur.strftime("%Y-%m-%d"))
+            if len(days) >= n_days:
+                break
+        cur -= datetime.timedelta(days=1)
+
+    return list(reversed(days))
+
+
 def get_previous_week_trading_days(ref_date: Optional[datetime.date] = None) -> Tuple[List[str], datetime.date, datetime.date]:
     """
     Return (trading_day_strs, prev_monday, prev_friday) for the Monday-Friday week
@@ -233,17 +253,13 @@ def backfill_missing_days(missing_dates: List[str], sync_firestore: bool = True)
     return history
 
 
-def get_weekly_multi_hit_stocks(
-    ref_date: Optional[datetime.date] = None,
+def _aggregate_multi_hit_stocks(
+    trading_days: List[str],
     min_distinct_days: int = 2,
     auto_backfill: bool = True,
-    sync_firestore: bool = True
-) -> Dict:
-    """
-    Aggregate stocks that hit on >= min_distinct_days distinct trading days
-    during the previous Monday-Friday week.
-    """
-    trading_days, prev_mon, prev_fri = get_previous_week_trading_days(ref_date)
+    sync_firestore: bool = True,
+) -> List[Dict]:
+    """Shared aggregator for multi-day sniper hits across an arbitrary list of trading days."""
     history = load_daily_history(force_refresh_firestore=sync_firestore)
 
     if auto_backfill and trading_days:
@@ -251,23 +267,19 @@ def get_weekly_multi_hit_stocks(
         if missing:
             history = backfill_missing_days(missing, sync_firestore=sync_firestore)
 
+    latest_day = trading_days[-1] if trading_days else ""
     by_ticker: Dict[str, Dict] = {}
     for d_str in trading_days:
         day_rec = history.get(d_str, {})
         day_hits = day_rec.get("hits", [])
-        # Deduplicate strategies per ticker on the same trading day
         seen_today = {}
         for h in day_hits:
             t = h.get("ticker")
             if not t:
                 continue
-            if t not in seen_today:
-                seen_today[t] = [h]
-            else:
-                seen_today[t].append(h)
+            seen_today.setdefault(t, []).append(h)
 
         for t, h_list in seen_today.items():
-            # Pick main (15d) first if both hit, else short
             primary = next((x for x in h_list if x.get("hold_days", 0) >= 15), h_list[0])
             if t not in by_ticker:
                 by_ticker[t] = {
@@ -287,7 +299,6 @@ def get_weekly_multi_hit_stocks(
             else:
                 rec = by_ticker[t]
                 rec["hit_dates"].append(d_str)
-                # Update to latest observed price/PBR/stats
                 if primary.get("last_price") is not None:
                     rec["last_price"] = primary["last_price"]
                 if primary.get("pbr") is not None:
@@ -308,10 +319,67 @@ def get_weekly_multi_hit_stocks(
         if len(distinct_days) >= min_distinct_days:
             rec["hit_dates"] = distinct_days
             rec["hit_days_count"] = len(distinct_days)
+            rec["is_hit_today"] = bool(latest_day and latest_day in distinct_days)
+            rec["is_new_today"] = bool(rec["is_hit_today"] and len(distinct_days) == min_distinct_days)
+            rec["is_upgraded_today"] = bool(rec["is_hit_today"] and len(distinct_days) > min_distinct_days)
             multi_hits.append(rec)
 
-    multi_hits.sort(key=lambda x: (-x["hit_days_count"], -float(x.get("avg_ret", 0.0))))
+    multi_hits.sort(key=lambda x: (-x["hit_days_count"], -int(x.get("is_hit_today", False)), -float(x.get("avg_ret", 0.0))))
+    return multi_hits
 
+
+def get_rolling_multi_hit_stocks(
+    ref_date: Optional[datetime.date] = None,
+    window_days: int = 5,
+    min_distinct_days: int = 2,
+    auto_backfill: bool = True,
+    sync_firestore: bool = True,
+) -> Dict:
+    """
+    Aggregate stocks that hit on >= min_distinct_days distinct trading days
+    within the rolling window_days TSE trading days ending on ref_date (inclusive if open).
+    """
+    trading_days = get_recent_trading_days(ref_date=ref_date, n_days=window_days)
+    multi_hits = _aggregate_multi_hit_stocks(
+        trading_days=trading_days,
+        min_distinct_days=min_distinct_days,
+        auto_backfill=auto_backfill,
+        sync_firestore=sync_firestore,
+    )
+    if trading_days:
+        window_label = f"{trading_days[0][5:].replace('-', '/')}〜{trading_days[-1][5:].replace('-', '/')}"
+        latest_day = trading_days[-1]
+    else:
+        window_label = "直近5営業日"
+        latest_day = ""
+    return {
+        "window_label": window_label,
+        "week_label": window_label,
+        "window_days": window_days,
+        "latest_day": latest_day,
+        "trading_days": trading_days,
+        "trading_days_count": len(trading_days),
+        "stocks": multi_hits,
+    }
+
+
+def get_weekly_multi_hit_stocks(
+    ref_date: Optional[datetime.date] = None,
+    min_distinct_days: int = 2,
+    auto_backfill: bool = True,
+    sync_firestore: bool = True
+) -> Dict:
+    """
+    Aggregate stocks that hit on >= min_distinct_days distinct trading days
+    during the previous Monday-Friday week.
+    """
+    trading_days, prev_mon, prev_fri = get_previous_week_trading_days(ref_date)
+    multi_hits = _aggregate_multi_hit_stocks(
+        trading_days=trading_days,
+        min_distinct_days=min_distinct_days,
+        auto_backfill=auto_backfill,
+        sync_firestore=sync_firestore,
+    )
     week_label = f"{prev_mon.strftime('%m/%d')}〜{prev_fri.strftime('%m/%d')}"
     return {
         "week_label": week_label,
@@ -408,6 +476,113 @@ def build_weekly_free_msg(weekly_result: Dict, user_name: str = "会員") -> str
         )
         hit_days_cnt = int(s.get("hit_days_count", 2))
         tier_tag = f"特選・週{hit_days_cnt}日ヒット" if hit_days_cnt >= 3 else f"週{hit_days_cnt}日ヒット"
+        msg += f"【銘柄候補 #{idx}】[プレミアム限定 / {tier_tag}]\n"
+        msg += f"【業種】{sector_str}\n"
+        msg += f"【株価帯】{p_bracket}（PBR {pbr_disp}）\n"
+        msg += f"【過去検証】平均上昇 +{s['avg_ret']:.1f}% / 勝率 {s['win_rate']:.0f}%\n"
+        msg += "─────────────────\n"
+
+    msg += "※ 銘柄名・銘柄コード・ヒット日付はプレミアム会員限定公開です。\n\n"
+    msg += "プレミアムプランのご案内:\n"
+    msg += "https://zenstock-screener.web.app/?source=line"
+    return msg.strip()
+
+
+def build_daily_rolling_premium_msg(rolling_result: Dict, user_name: str = "会員") -> str:
+    """Compose daily 10:00 AM rolling 5-trading-day multi-hit LINE message for premium subscribers."""
+    stocks = rolling_result.get("stocks", [])
+    window_label = rolling_result.get("window_label", "直近5営業日")
+    trading_days_count = rolling_result.get("trading_days_count", 0)
+
+    msg = f"【ZenStock 毎日クオンツ厳選リスト】\n{user_name} 様\n\n"
+    msg += f"集計期間: {window_label}（直近{trading_days_count}営業日 / 本日10:00分含む）\n"
+    msg += "条件: 直近5営業日の異なる2営業日以上でシグナル継続検知\n"
+    msg += "（東証プライム / PBR 1.0倍未満 / DTW動的時間伸縮判定）\n"
+    msg += "─────────────────\n"
+
+    if not stocks:
+        msg += f"直近5営業日（{window_label}）において、異なる2営業日以上でヒットした銘柄は0件でした。\n\n"
+        msg += "※ 単発シグナルのダマシを除外する規律に基づき、本日は新規エントリーを見送り（キャッシュ待機推奨）とします。\n"
+        msg += "─────────────────\n"
+    else:
+        msg += f"直近5営業日の複数回ヒット厳選銘柄: 計 {len(stocks)}銘柄\n"
+        msg += "─────────────────\n"
+        for s in stocks:
+            ticker_str = s["ticker"] if ".T" in s["ticker"] else f"{s['ticker']}.T"
+            pbr_disp = f"{s['pbr']:.2f}倍" if s.get("pbr") is not None else "---"
+            price_str = _format_price(s.get("last_price"))
+            sector_str = s.get("sector") or "プライム"
+            hit_dates_disp = ", ".join(d[5:].replace("-", "/") for d in s.get("hit_dates", []))
+            strat_disp = " / ".join(s.get("strategies", []))
+            hit_days_cnt = int(s.get("hit_days_count", 2))
+            is_new = bool(s.get("is_new_today"))
+            is_hit_today = bool(s.get("is_hit_today"))
+
+            if hit_days_cnt >= 3 and is_hit_today:
+                rank_tag = f"【🔥 特選・本日追撃 / 5日間{hit_days_cnt}日ヒット】"
+            elif hit_days_cnt >= 3:
+                rank_tag = f"【特選・継続 / 5日間{hit_days_cnt}日ヒット】"
+            elif is_new:
+                rank_tag = f"【🆕 本日条件達成 / 5日間{hit_days_cnt}日ヒット】"
+            else:
+                rank_tag = f"【継続 / 5日間{hit_days_cnt}日ヒット】"
+
+            msg += f"{rank_tag}\n"
+            msg += f"【銘柄】{s['name']}（{ticker_str}）\n"
+            msg += f"【業種】{sector_str}（PBR {pbr_disp}）\n"
+            msg += f"【直近株価】{price_str}\n"
+            msg += f"【検知日】{hit_dates_disp}\n"
+            msg += f"【該当戦略】{strat_disp}\n"
+            msg += f"【過去検証】類似{s['sample_count']}局面中{s['win_count']}回上昇（勝率{s['win_rate']:.0f}% / 平均+{s['avg_ret']:.1f}%）\n"
+            msg += "─────────────────\n"
+
+        msg += "\n[推奨売買ルール（全銘柄共通）]\n"
+        msg += "・買い: 通知当日（10:00以降〜大引け）〜翌朝寄り\n"
+        msg += "・利確目安: +6.0% 指値（保有中の同一銘柄は重複買いしない）\n"
+        msg += "・損切り目安: 終値 -25.0%（翌朝成行・パニック耐性重視）\n"
+        msg += "・3年検証: 勝率約88.5% / PF 約2.5 / 平均保有 約43日\n"
+        msg += "・資金枠を絞る場合は【🔥 特選】（3日以上ヒット）を優先\n"
+
+    msg += "\nWebアプリ（チャート・過去検証）:\n"
+    msg += "https://zenstock-screener.web.app/"
+    return msg.strip()
+
+
+def build_daily_rolling_free_msg(rolling_result: Dict, user_name: str = "会員") -> str:
+    """Compose daily 10:00 AM rolling 5-trading-day multi-hit LINE message for free subscribers."""
+    stocks = rolling_result.get("stocks", [])
+    window_label = rolling_result.get("window_label", "直近5営業日")
+    trading_days_count = rolling_result.get("trading_days_count", 0)
+
+    msg = f"【ZenStock 毎日クオンツ速報（無料版）】\n{user_name} 様\n\n"
+    msg += f"集計期間: {window_label}（直近{trading_days_count}営業日 / 本日10:00分含む）\n"
+    msg += "条件: 直近5営業日の異なる2営業日以上で継続検知\n"
+    msg += "─────────────────\n"
+
+    if not stocks:
+        msg += f"直近5営業日（{window_label}）において、異なる2営業日以上でヒットした銘柄は0件でした。\n\n"
+        msg += "※ 本日は新規エントリー見送り推奨となります。\n"
+        msg += "─────────────────\n"
+        return msg.strip()
+
+    msg += f"直近5営業日で複数回ヒットした厳選銘柄を 計{len(stocks)}件 抽出しました。\n"
+    msg += "─────────────────\n"
+    for idx, s in enumerate(stocks, 1):
+        pbr_disp = f"{s['pbr']:.2f}倍" if s.get("pbr") is not None else "---"
+        sector_str = s.get("sector") or "東証プライム"
+        price = s.get("last_price")
+        p_bracket = (
+            f"{int(price // 500 * 500):,}円〜{int((price // 500 + 1) * 500):,}円台"
+            if price else "プライム価格帯"
+        )
+        hit_days_cnt = int(s.get("hit_days_count", 2))
+        is_new = bool(s.get("is_new_today"))
+        if hit_days_cnt >= 3:
+            tier_tag = f"特選・5日間{hit_days_cnt}日ヒット"
+        elif is_new:
+            tier_tag = f"🆕本日達成・5日間{hit_days_cnt}日ヒット"
+        else:
+            tier_tag = f"継続・5日間{hit_days_cnt}日ヒット"
         msg += f"【銘柄候補 #{idx}】[プレミアム限定 / {tier_tag}]\n"
         msg += f"【業種】{sector_str}\n"
         msg += f"【株価帯】{p_bracket}（PBR {pbr_disp}）\n"
