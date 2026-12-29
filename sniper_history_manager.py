@@ -20,7 +20,7 @@ HISTORY_FILE = os.path.join(BASE_DIR, "daily_sniper_history.json")
 
 FIREBASE_PROJECT_ID = os.environ.get("FIREBASE_PROJECT_ID", "zenstock-screener")
 FIREBASE_API_KEY = os.environ.get("FIREBASE_API_KEY", "AIzaSyDyq0O937Xeyc7dhNQqh8HL01KkjZuCwUI")
-FIRESTORE_HISTORY_DOC = "daily_sniper_history"
+FIRESTORE_HISTORY_DOC = "line_sniper_history"
 MAX_HISTORY_DAYS = 45
 
 
