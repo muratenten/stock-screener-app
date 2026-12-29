@@ -738,7 +738,7 @@ def show_upgrade_dialog():
         <div style="background: rgba(168, 85, 247, 0.05); border-left: 4px solid #a855f7; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
             <p style="font-weight: bold; margin-top: 0; font-size: 0.95rem; color: var(--text-color);">👑 プレミアムプラン限定特典：</p>
             <ul style="margin: 0; padding-left: 20px; font-size: 0.88rem; line-height: 1.6; opacity: 0.9; color: var(--text-color);">
-                <li>📱 <b>LINE週間クオンツ厳選リスト（毎週月曜10:00）：先週複数回ヒット銘柄・コードをフル開示</b></li>
+                <li>📱 <b>LINE毎日クオンツ厳選リスト（毎営業日10:00）：直近5営業日で複数回ヒット銘柄・コードをフル開示</b></li>
                 <li>過去練習モード（タイムトラベル）の結果表示：<b>無制限</b></li>
                 <li>類似連動フィルタ・類似パターン検索：<b>すべて解放</b></li>
                 <li>保有銘柄（シミュレーション購入）：<b>無制限（無料版は10個まで）</b></li>
@@ -770,7 +770,7 @@ LINE_SVG_PATH = "M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61
 LINE_OFFICIAL_SVG_GREEN = f'<svg style="width: 20px; height: 20px; vertical-align: middle; fill: #06c755; display: inline-block; flex-shrink: 0;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="{LINE_SVG_PATH}" /></svg>'
 LINE_OFFICIAL_SVG_WHITE = f'<svg style="width: 20px; height: 20px; vertical-align: middle; fill: #ffffff; display: inline-block; flex-shrink: 0;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="{LINE_SVG_PATH}" /></svg>'
 
-@st.dialog("LINE連携（毎週月曜の週間クオンツ厳選リスト）", width="medium")
+@st.dialog("LINE連携（毎営業日のクオンツ厳選リスト）", width="medium")
 def show_line_link_dialog():
     u_key = st.session_state.get('user_key', 'default')
     
@@ -780,7 +780,7 @@ def show_line_link_dialog():
         <div style="font-size: 0.95rem; line-height: 1.6; padding: 10px 0;">
             <p>💡 <b>LINE連携を行うには、まずWebアプリへのログインが必要です。</b></p>
             <p style="opacity: 0.85; font-size: 0.88rem;">
-                ログイン後にこのボタンを押すと、あなたのWebアカウント（無料/プレミアム権限）とLINEが自動で紐づき、毎週月曜10:00に週間厳選リストが届くようになります。
+                ログイン後にこのボタンを押すと、あなたのWebアカウント（無料/プレミアム権限）とLINEが自動で紐づき、毎営業日10:00に直近5営業日の厳選リストが届くようになります。
             </p>
             <div style="background: rgba(56, 189, 248, 0.08); border-left: 4px solid #38bdf8; padding: 14px; border-radius: 6px; margin-top: 15px; font-size: 0.9rem;">
                 👉 画面上部またはサイドバーの<b>「Googleでログイン」</b>または<b>「LINEでログイン」</b>からログインしてください。
@@ -792,7 +792,7 @@ def show_line_link_dialog():
     line_link_url = f"https://line.me/R/oaMessage/@317uxnml/?連携_{u_key}"
     st.markdown(f"""
     <div style="font-size: 0.92rem; line-height: 1.6;">
-        <p><b>毎週月曜10:00</b>に、先週2営業日以上シグナルが継続した【クオンツ厳選銘柄リスト】をLINEで受け取れます。</p>
+        <p><b>毎営業日10:00</b>に、直近5営業日で2営業日以上シグナルが継続した【クオンツ厳選銘柄リスト】をLINEで受け取れます。</p>
         
         <div style="background: rgba(6, 199, 85, 0.08); border: 1.5px solid #06c755; border-radius: 12px; padding: 16px; margin: 15px 0; text-align: center;">
             <p style="font-weight: bold; margin-top: 0; color: #06c755; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
@@ -9049,7 +9049,7 @@ if not has_line:
             {LINE_OFFICIAL_SVG_GREEN}
             <div style="line-height: 1.35;">
                 <b style="color: #06c755;">LINE連携が未設定です</b><br>
-                <span style="opacity: 0.8; font-size: 0.78rem;">毎週月曜10:00に先週複数回ヒットの厳選銘柄リストをLINEへ自動配信します</span>
+                <span style="opacity: 0.8; font-size: 0.78rem;">毎営業日10:00に直近5営業日で複数回ヒットの厳選銘柄リストをLINEへ自動配信します</span>
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -9062,7 +9062,7 @@ else:
     <div style="background: rgba(6, 199, 85, 0.08); border: 1px solid rgba(6, 199, 85, 0.25); border-radius: 9999px; padding: 5px 14px; margin-top: 8px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 8px;">
         {LINE_OFFICIAL_SVG_GREEN}
         <b style="color: #06c755;">LINE連携中</b>
-        <span style="opacity: 0.75; font-size: 0.76rem;">（毎週月曜10:00の週間厳選リストを受信中）</span>
+        <span style="opacity: 0.75; font-size: 0.76rem;">（毎営業日10:00の毎日厳選リストを受信中）</span>
     </div>
     """, unsafe_allow_html=True)
 
