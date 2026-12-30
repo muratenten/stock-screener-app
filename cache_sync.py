@@ -11,8 +11,10 @@ import pickle
 import subprocess
 import datetime
 from concurrent.futures import ThreadPoolExecutor
+import numpy as np
 import yfinance as yf
 import pandas as pd
+import update_fundamentals_cache as ufc
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PRIME_TICKERS_FILE = os.path.join(BASE_DIR, "tse_prime_tickers.json")
@@ -85,9 +87,12 @@ def refresh_sniper_price_cache(pbr_max=1.0, max_workers=20, sync_to_render=True,
             tickers = [t for t in prime_dict.keys() if t != "8303.T"]
             
     fund_cache = {}
+    fund_last_updated = None
     if os.path.exists(FUNDAMENTALS_CACHE_FILE):
         with open(FUNDAMENTALS_CACHE_FILE, "r", encoding="utf-8") as f:
-            fund_cache = json.load(f).get("data", {})
+            fc_payload = json.load(f)
+            fund_cache = fc_payload.get("data", {})
+            fund_last_updated = fc_payload.get("metadata", {}).get("last_updated")
             
     jp_names = {}
     if os.path.exists(PRIME_TICKERS_FILE):
@@ -125,28 +130,29 @@ def refresh_sniper_price_cache(pbr_max=1.0, max_workers=20, sync_to_render=True,
     def fetch_stock(ticker):
         try:
             t = yf.Ticker(ticker)
-            df = t.history(period="5y")
+            df = t.history(period="5y", actions=True)
             if df is not None and not df.empty and len(df) >= 120:
                 close = df['Close'].dropna()
                 c_last = float(close.iloc[-1])
+                dates_int = np.array([int(d.strftime('%Y%m%d')) for d in close.index], dtype=np.int32)
+                splits_series = df['Stock Splits'] if 'Stock Splits' in df.columns else None
                 c_data = fund_cache.get(ticker, {})
-                bps = c_data.get('bps')
-                pbr = c_data.get('pbr')
+                resolved = ufc.resolve_split_adjusted_fundamentals(
+                    c_last,
+                    c_data,
+                    splits_series=splits_series,
+                    cache_updated_date=fund_last_updated,
+                )
                 jp_name = jp_names.get(ticker) or jp_names.get(ticker.replace('.T', ''))
                 name = jp_name if jp_name else c_data.get('name', ticker)
                 sector = c_data.get('sector', '')
-                
-                bps_f = float(bps) if bps else None
-                pbr_f = float(pbr) if pbr else None
-                if (bps_f is None or bps_f <= 0) and pbr_f and pbr_f > 0:
-                    bps_f = c_last / pbr_f
-                calc_pbr = (c_last / bps_f) if (bps_f and bps_f > 0) else pbr_f
-                
+
                 return ticker, {
                     'close': close,
+                    'dates_int': dates_int,
                     'last_price': c_last,
-                    'pbr': calc_pbr,
-                    'bps': bps_f,
+                    'pbr': resolved['pbr'],
+                    'bps': resolved['bps'],
                     'name': name,
                     'sector': sector
                 }

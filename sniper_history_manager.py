@@ -313,6 +313,7 @@ def _aggregate_multi_hit_stocks(
                     if sname and sname not in rec["strategies"]:
                         rec["strategies"].append(sname)
 
+    cached_live_info = getattr(dss, "_CACHED_STOCK_INFO", {}) or {}
     multi_hits = []
     for rec in by_ticker.values():
         distinct_days = sorted(set(rec["hit_dates"]))
@@ -322,6 +323,13 @@ def _aggregate_multi_hit_stocks(
             rec["is_hit_today"] = bool(latest_day and latest_day in distinct_days)
             rec["is_new_today"] = bool(rec["is_hit_today"] and len(distinct_days) == min_distinct_days)
             rec["is_upgraded_today"] = bool(rec["is_hit_today"] and len(distinct_days) > min_distinct_days)
+            # Refresh displayed price & PBR from latest split-adjusted screener cache if available
+            live_inf = cached_live_info.get(rec["ticker"])
+            if live_inf:
+                if live_inf.get("last_price") is not None:
+                    rec["last_price"] = float(live_inf["last_price"])
+                if live_inf.get("pbr") is not None:
+                    rec["pbr"] = round(float(live_inf["pbr"]), 2)
             multi_hits.append(rec)
 
     multi_hits.sort(key=lambda x: (-x["hit_days_count"], -int(x.get("is_hit_today", False)), -float(x.get("avg_ret", 0.0))))

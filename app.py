@@ -3282,11 +3282,22 @@ def patch_history_with_fast_info(ticker, df, skip_fast_info=False):
             tk = yf.Ticker(ticker)
             f_info = tk.fast_info
             last_price = f_info.get('lastPrice')
-            if last_price is not None and not pd.isna(last_price):
+            if last_price is not None and not pd.isna(last_price) and float(last_price) > 0:
+                last_price = float(last_price)
                 tz = df.index.tz
                 today = datetime.datetime.now(tz)
                 today_start = today.replace(hour=0, minute=0, second=0, microsecond=0)
-                
+
+                # Guard against split ex-date scale mismatch between adjusted history() and fast_info
+                if today_start in df.index and len(df) >= 2:
+                    ref_close = float(df['Close'].iloc[-2])
+                else:
+                    ref_close = float(df['Close'].iloc[-1])
+                if ref_close > 0:
+                    ratio = last_price / ref_close
+                    if ratio < 0.65 or ratio > 1.50:
+                        return df
+
                 # If today's date is not in the history index, append a new row for today
                 if today_start not in df.index:
                     new_row = pd.DataFrame(index=[today_start])
@@ -4005,26 +4016,38 @@ def _fetch_raw_ticker_info(ticker):
                         calc_div_yield = raw_dy
                     final_dps = (calc_div_yield / 100.0) * p
 
-        # 🇯🇵 For Japanese stocks, consult official Kabutan (with Yahoo Japan fallback) for 100% precision
+        # 🇯🇵 For Japanese stocks, consult official Kabutan (with Yahoo Japan fallback guarded against post-split lag)
         if ticker.endswith('.T'):
             code = ticker.split('.')[0]
-            yj_ind = fetch_japanese_stock_indicators_kabutan(code)
-            if not yj_ind or yj_ind.get('dividend_yield') is None:
+            kb_ind = fetch_japanese_stock_indicators_kabutan(code)
+            used_yahoo_jp = False
+            yj_ind = kb_ind if (kb_ind and kb_ind.get('dividend_yield') is not None) else None
+            if not yj_ind:
                 yj_ind = fetch_yahoo_japan_indicators(code)
-                
+                used_yahoo_jp = True
+
+            yf_pbr_ref = safe_float(needed.get('priceToBook'))
+            yf_per_ref = safe_float(needed.get('trailingPE'))
+
             if yj_ind.get('dividend_yield') is not None:
-                calc_div_yield = yj_ind['dividend_yield']
-                needed['dividendYield'] = calc_div_yield
-            if yj_ind.get('dps') is not None:
+                cand_dy = yj_ind['dividend_yield']
+                if not (used_yahoo_jp and calc_div_yield and calc_div_yield > 0 and (cand_dy / calc_div_yield > 1.8 or cand_dy / calc_div_yield < 0.55)):
+                    calc_div_yield = cand_dy
+                    needed['dividendYield'] = calc_div_yield
+            if yj_ind.get('dps') is not None and not used_yahoo_jp:
                 final_dps = yj_ind['dps']
             elif calc_div_yield is not None and p is not None and p > 0:
                 final_dps = (calc_div_yield / 100.0) * p
             needed['dividendRate'] = final_dps
-            
+
             if yj_ind.get('per') is not None:
-                needed['trailingPE'] = yj_ind['per']
+                cand_per = yj_ind['per']
+                if not (used_yahoo_jp and yf_per_ref and yf_per_ref > 0 and (cand_per / yf_per_ref > 1.5 or cand_per / yf_per_ref < 0.67)):
+                    needed['trailingPE'] = cand_per
             if yj_ind.get('pbr') is not None:
-                needed['priceToBook'] = yj_ind['pbr']
+                cand_pbr = yj_ind['pbr']
+                if not (used_yahoo_jp and yf_pbr_ref and yf_pbr_ref > 0 and (cand_pbr / yf_pbr_ref > 1.5 or cand_pbr / yf_pbr_ref < 0.67)):
+                    needed['priceToBook'] = cand_pbr
             if yj_ind.get('roe') is not None:
                 needed['returnOnEquity'] = yj_ind['roe']
                     
@@ -4610,21 +4633,18 @@ def evaluate_stock(ticker, df, info=None, cached_fund=None):
     cur_price = float(close.iloc[-1])
     change_pct = ((close.iloc[-1] - close.iloc[-2]) / close.iloc[-2]) * 100 if len(close) > 1 else 0.0
 
-    # 1. Handle fast fundamental cache calculation (Sub-millisecond real-time calculation)
+    # 1. Handle fast fundamental cache calculation (split-adjusted & mismatch-guarded)
     if cached_fund is not None:
-        eps = safe_float(cached_fund.get('eps'))
-        bps = safe_float(cached_fund.get('bps'))
-        dps = safe_float(cached_fund.get('dps')) or safe_float(cached_fund.get('dividendRate'))
-        
-        per = (cur_price / eps) if (eps is not None and eps > 0) else safe_float(cached_fund.get('per'))
-        pbr = (cur_price / bps) if (bps is not None and bps > 0) else safe_float(cached_fund.get('pbr'))
-        cached_dy = safe_float(cached_fund.get('dividend_yield')) or safe_float(cached_fund.get('dividendYield'))
-        if cached_dy is not None:
-            div_yield = cached_dy
-        elif dps is not None and cur_price > 0:
-            div_yield = (dps / cur_price) * 100.0
-        else:
-            div_yield = None
+        import update_fundamentals_cache as ufc
+        splits_s = df['Stock Splits'] if 'Stock Splits' in df.columns else None
+        resolved = ufc.resolve_split_adjusted_fundamentals(
+            cur_price,
+            cached_fund,
+            splits_series=splits_s,
+        )
+        per = resolved['per']
+        pbr = resolved['pbr']
+        div_yield = resolved['dividend_yield']
         
         roe = safe_float(cached_fund.get('roe'))
         if roe is None and pbr is not None and per is not None and per > 0:
@@ -7169,9 +7189,36 @@ def execute_virtual_purchase(ticker, name, qty, price, total_cost=None):
     
     return save_portfolio(portfolio)
 
+@st.cache_data(ttl=3600, show_spinner=False)
+def _fetch_ticker_splits_cached(ticker):
+    """Fetch corporate stock split events and latest close price (cached 1h)."""
+    try:
+        t = yf.Ticker(ticker)
+        splits = t.splits
+        sp_list = []
+        if splits is not None and not splits.empty:
+            for split_dt, split_ratio in splits.items():
+                r_val = float(split_ratio)
+                if r_val > 0 and abs(r_val - 1.0) > 1e-6:
+                    sp_list.append((split_dt.strftime("%Y-%m-%d"), r_val))
+        latest_price = None
+        if sp_list:
+            try:
+                fi = t.fast_info
+                lp = fi.get("lastPrice") or fi.get("previousClose")
+                if lp is not None and not pd.isna(lp) and float(lp) > 0:
+                    latest_price = float(lp)
+            except Exception:
+                pass
+        return sp_list, latest_price
+    except Exception:
+        return [], None
+
+
 def check_and_apply_stock_splits(portfolio):
     """
-    Check if any owned stock had corporate stock splits after purchase_date.
+    Check if any owned stock had corporate stock splits after purchase_date
+    (or on purchase_date at pre-split scale).
     If detected, adjust quantity (* split_ratio) and purchase_price (/ split_ratio)
     so that cost basis and P&L accurately reflect reality.
     """
@@ -7184,37 +7231,47 @@ def check_and_apply_stock_splits(portfolio):
     
     for rec in records:
         ticker = rec.get("ticker")
-        p_date_str = rec.get("purchase_date")
-        if not ticker or not p_date_str:
+        raw_p_date = rec.get("purchase_date")
+        if not ticker or not raw_p_date:
             continue
+        p_date_str = str(raw_p_date).strip()[:10].replace("/", "-")
         try:
-            t = yf.Ticker(ticker)
-            splits = t.splits
-            if splits is not None and not splits.empty:
+            sp_list, latest_price = _fetch_ticker_splits_cached(ticker)
+            if sp_list:
                 applied_splits = rec.get("applied_splits", [])
                 
-                for split_dt, split_ratio in splits.items():
-                    split_date_str = split_dt.strftime("%Y-%m-%d")
-                    # Check if split occurred strictly after purchase date and not yet applied
-                    if split_date_str > p_date_str and split_date_str not in applied_splits:
-                        split_ratio = float(split_ratio)
-                        if split_ratio > 0 and split_ratio != 1.0:
-                            old_qty = float(rec.get("quantity", 0))
-                            old_price = float(rec.get("purchase_price", 0))
-                            if old_qty > 0 and old_price > 0:
-                                new_qty = old_qty * split_ratio
-                                new_price = old_price / split_ratio
-                                
-                                rec["quantity"] = float(new_qty)
-                                rec["purchase_price"] = float(new_price)
-                                applied_splits.append(split_date_str)
-                                rec["applied_splits"] = applied_splits
-                                modified = True
-                                
-                                ratio_str = f"1:{int(split_ratio)}" if split_ratio.is_integer() else f"1:{split_ratio}"
-                                msg = f"🔔 **【株式分割の自動反映】** {rec.get('name', ticker)} ({ticker}) が {split_date_str} に {ratio_str} 分割されたため、保有株数を {int(old_qty):,}株 ➔ {int(new_qty):,}株、平均取得単価を {format_price(old_price, ticker)} ➔ {format_price(new_price, ticker)} に自動調整しました。"
-                                adjusted_messages.append(msg)
-        except Exception as e:
+                for split_date_str, split_ratio in sp_list:
+                    if split_date_str in applied_splits:
+                        continue
+                    old_qty = float(rec.get("quantity", 0))
+                    old_price = float(rec.get("purchase_price", 0))
+                    if old_qty <= 0 or old_price <= 0:
+                        continue
+
+                    should_apply = False
+                    if split_date_str > p_date_str:
+                        should_apply = True
+                    elif split_date_str == p_date_str and latest_price and latest_price > 0:
+                        # Guard same-day purchase recorded at pre-split scale without double-dividing
+                        if split_ratio > 1.0 and old_price >= latest_price * (split_ratio * 0.72):
+                            should_apply = True
+                        elif split_ratio < 1.0 and old_price <= latest_price * (split_ratio * 1.35):
+                            should_apply = True
+
+                    if should_apply:
+                        new_qty = old_qty * split_ratio
+                        new_price = old_price / split_ratio
+                        
+                        rec["quantity"] = float(new_qty)
+                        rec["purchase_price"] = float(new_price)
+                        applied_splits.append(split_date_str)
+                        rec["applied_splits"] = applied_splits
+                        modified = True
+                        
+                        ratio_str = f"1:{int(split_ratio)}" if split_ratio.is_integer() else f"1:{split_ratio}"
+                        msg = f"🔔 **【株式分割の自動反映】** {rec.get('name', ticker)} ({ticker}) が {split_date_str} に {ratio_str} 分割されたため、保有株数を {int(old_qty):,}株 ➔ {int(new_qty):,}株、平均取得単価を {format_price(old_price, ticker)} ➔ {format_price(new_price, ticker)} に自動調整しました。"
+                        adjusted_messages.append(msg)
+        except Exception:
             pass
             
     if modified:
