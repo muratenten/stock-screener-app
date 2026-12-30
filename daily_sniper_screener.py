@@ -23,9 +23,11 @@ from concurrent.futures import ThreadPoolExecutor
 
 try:
     import dtw_engine
+    import update_fundamentals_cache as ufc
 except ImportError:
     sys.path.append(os.path.dirname(os.path.abspath(__file__)))
     import dtw_engine
+    import update_fundamentals_cache as ufc
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CACHE_FILE = os.path.join(BASE_DIR, "tse_fundamentals_cache.json")
@@ -105,9 +107,16 @@ def load_tickers_and_fundamentals():
             
     # 2. Fundamentals Cache
     fund_cache = {}
+    global _FUND_CACHE_LAST_UPDATED, _FUND_CACHE_MTIME
     if os.path.exists(CACHE_FILE):
+        try:
+            _FUND_CACHE_MTIME = os.path.getmtime(CACHE_FILE)
+        except Exception:
+            _FUND_CACHE_MTIME = 0.0
         with open(CACHE_FILE, "r", encoding="utf-8") as f:
-            fund_cache = json.load(f).get("data", {})
+            payload = json.load(f)
+            fund_cache = payload.get("data", {})
+            _FUND_CACHE_LAST_UPDATED = payload.get("metadata", {}).get("last_updated")
             
     # 3. Japanese Ticker Names Mapping
     jp_names = {}
@@ -131,6 +140,8 @@ _CACHE_TIMESTAMP = 0
 _CACHED_STOCK_DATA = {}
 _CACHED_STOCK_INFO = {}
 _CACHED_DATES = []
+_FUND_CACHE_LAST_UPDATED = None
+_FUND_CACHE_MTIME = 0.0
 CACHE_TTL = 1800  # 30 minutes
 
 def is_cache_fresh(stock_data: dict) -> bool:
@@ -207,33 +218,37 @@ def get_or_fetch_stock_data(tickers, fund_cache, jp_names, pbr_max=1.0, force_re
     global _CACHE_TIMESTAMP, _CACHED_STOCK_DATA, _CACHED_STOCK_INFO, _CACHED_DATES
     now = time.time()
     
-    # 1. Return in-memory cache if fresh & market date is current
-    if not force_refresh and _CACHED_STOCK_DATA and (now - _CACHE_TIMESTAMP < CACHE_TTL):
+    # 1. Return in-memory cache if fresh, fundamentals cache hasn't been updated since, & market date is current
+    fund_updated_since_mem = _FUND_CACHE_MTIME > 0 and _CACHE_TIMESTAMP > 0 and _FUND_CACHE_MTIME > _CACHE_TIMESTAMP
+    if not force_refresh and not fund_updated_since_mem and _CACHED_STOCK_DATA and (now - _CACHE_TIMESTAMP < CACHE_TTL):
         if is_cache_fresh(_CACHED_STOCK_DATA):
             print(f"⚡ [MEMORY CACHE HIT] Using fresh in-memory stock data ({len(_CACHED_STOCK_DATA)} stocks).")
             return _CACHED_STOCK_DATA, _CACHED_STOCK_INFO
         else:
             print("🔄 [MEMORY CACHE STALE] In-memory cache is outdated. Proceeding to disk/fresh fetch...")
 
-    # 2. Return disk cache if available AND fresh
+    # 2. Return disk cache if available, newer than fundamentals cache, AND fresh
     if not force_refresh and os.path.exists(DISK_PRICE_CACHE):
         try:
             mtime = os.path.getmtime(DISK_PRICE_CACHE)
-            with open(DISK_PRICE_CACHE, "rb") as f:
-                cached = pickle.load(f)
-                d_data = cached.get('data', {})
-                d_info = cached.get('info', {})
-                _CACHED_DATES = cached.get('dates', [])
-                
-            if len(d_data) >= 30 and is_cache_fresh(d_data):
-                _CACHED_STOCK_DATA = d_data
-                _CACHED_STOCK_INFO = d_info
-                _CACHE_TIMESTAMP = mtime
-                latest_d = _CACHED_DATES[-1] if _CACHED_DATES else "最新"
-                print(f"⚡ [DISK CACHE HIT] Loaded {len(_CACHED_STOCK_DATA)} stocks from disk cache (latest date: {latest_d}).")
-                return _CACHED_STOCK_DATA, _CACHED_STOCK_INFO
+            if _FUND_CACHE_MTIME > 0 and _FUND_CACHE_MTIME > mtime:
+                print("🔄 [DISK CACHE STALE] Fundamentals cache updated more recently than disk price cache. Refreshing...")
             else:
-                print("🔄 [DISK CACHE STALE] Disk cache contains outdated market date. Triggering fresh download...")
+                with open(DISK_PRICE_CACHE, "rb") as f:
+                    cached = pickle.load(f)
+                    d_data = cached.get('data', {})
+                    d_info = cached.get('info', {})
+                    _CACHED_DATES = cached.get('dates', [])
+                    
+                if len(d_data) >= 30 and is_cache_fresh(d_data):
+                    _CACHED_STOCK_DATA = d_data
+                    _CACHED_STOCK_INFO = d_info
+                    _CACHE_TIMESTAMP = mtime
+                    latest_d = _CACHED_DATES[-1] if _CACHED_DATES else "最新"
+                    print(f"⚡ [DISK CACHE HIT] Loaded {len(_CACHED_STOCK_DATA)} stocks from disk cache (latest date: {latest_d}).")
+                    return _CACHED_STOCK_DATA, _CACHED_STOCK_INFO
+                else:
+                    print("🔄 [DISK CACHE STALE] Disk cache contains outdated market date. Triggering fresh download...")
         except Exception as e:
             print(f"[DISK CACHE READ ERROR] {e}")
 
@@ -262,31 +277,39 @@ def get_or_fetch_stock_data(tickers, fund_cache, jp_names, pbr_max=1.0, force_re
     def fetch_stock(ticker):
         try:
             t = yf.Ticker(ticker)
-            df = t.history(period="5y")
+            df = t.history(period="5y", actions=True)
             if df is not None and not df.empty and len(df) >= 120:
                 close = df['Close'].dropna()
                 c_last = float(close.iloc[-1])
                 dates_int = np.array([int(d.strftime('%Y%m%d')) for d in close.index], dtype=np.int32)
-                
-                # Check PBR
+                splits_series = df['Stock Splits'] if 'Stock Splits' in df.columns else None
+
+                # Resolve split-adjusted PBR & BPS dynamically
                 c_data = fund_cache.get(ticker, {})
-                bps = safe_float(c_data.get('bps'))
-                pbr = safe_float(c_data.get('pbr'))
+                resolved = ufc.resolve_split_adjusted_fundamentals(
+                    c_last,
+                    c_data,
+                    splits_series=splits_series,
+                    cache_updated_date=_FUND_CACHE_LAST_UPDATED,
+                )
+                if resolved['unapplied_split'] and abs(resolved['unapplied_split'] - 1.0) > 1e-6:
+                    print(
+                        f"✂️ [SPLIT ADJUST] {ticker}: post-cache split x{resolved['unapplied_split']:.4g} "
+                        f"-> PBR={resolved['pbr']:.2f}" if resolved['pbr'] is not None else f"✂️ [SPLIT ADJUST] {ticker}"
+                    )
+
                 jp_name = jp_names.get(ticker) or jp_names.get(ticker.replace('.T', ''))
                 name = jp_name if jp_name else c_data.get('name', ticker)
                 sector = c_data.get('sector', '')
-                
-                if (bps is None or bps <= 0) and pbr and pbr > 0:
-                    bps = c_last / pbr
-                    
-                calc_pbr = (c_last / bps) if (bps and bps > 0) else pbr
-                
+
                 return ticker, {
                     'close': close,
                     'dates_int': dates_int,
                     'last_price': c_last,
-                    'pbr': calc_pbr,
-                    'bps': bps,
+                    'pbr': resolved['pbr'],
+                    'bps': resolved['bps'],
+                    'unapplied_split': resolved['unapplied_split'],
+                    'latest_split_date': resolved['latest_split_date'],
                     'name': name,
                     'sector': sector
                 }
@@ -398,9 +421,10 @@ def scan_target_patterns(
             bps = info.get('bps')
             if bps and bps > 0:
                 eff_pbr = eff_price / bps
-            if pbr_max is not None and pbr_max > 0:
-                if eff_pbr is None or eff_pbr >= pbr_max:
-                    continue
+
+        if pbr_max is not None and pbr_max > 0:
+            if eff_pbr is None or eff_pbr >= pbr_max:
+                continue
 
         total_len = len(close)
         
