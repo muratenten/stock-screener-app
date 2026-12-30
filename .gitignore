@@ -14,6 +14,8 @@ fixed6_no_sl_trade_report.pdf
 fixed6_no_sl_trades_2024_2026.csv
 fixed6_sl25_trade_report.pdf
 fixed6_sl25_trades_2024_2026.csv
+daily5d_sl25_trade_report.pdf
+daily5d_sl25_trades_2024_2026.csv
 *.pkl
 !screener_price_cache.pkl
 *.so
