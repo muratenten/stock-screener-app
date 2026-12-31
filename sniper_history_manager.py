@@ -8,6 +8,7 @@ over a recent window (daily rolling 5 trading days or previous Mon-Fri week).
 
 import os
 import json
+import math
 import datetime
 from typing import List, Dict, Optional, Tuple
 import requests
@@ -22,6 +23,59 @@ FIREBASE_PROJECT_ID = os.environ.get("FIREBASE_PROJECT_ID", "zenstock-screener")
 FIREBASE_API_KEY = os.environ.get("FIREBASE_API_KEY", "AIzaSyDyq0O937Xeyc7dhNQqh8HL01KkjZuCwUI")
 FIRESTORE_HISTORY_DOC = "line_sniper_history"
 MAX_HISTORY_DAYS = 45
+MIN_MARKET_CAP_JPY = 30_000_000_000  # 300億円 (ADR-0001)
+
+_MCAP_CACHE_KEY = (None, None)
+_MCAP_CACHE_MAP: Dict[str, Optional[float]] = {}
+
+
+def _finite_float(val) -> Optional[float]:
+    num = dss.safe_float(val)
+    if num is None or not math.isfinite(num):
+        return None
+    return float(num)
+
+
+def _load_market_cap_map() -> Dict[str, Optional[float]]:
+    """Load latest ticker -> market_cap (JPY) mapping from tse_fundamentals_cache.json (path+mtime cached)."""
+    global _MCAP_CACHE_KEY, _MCAP_CACHE_MAP
+    cache_path = getattr(dss, "CACHE_FILE", os.path.join(BASE_DIR, "tse_fundamentals_cache.json"))
+    if not os.path.exists(cache_path):
+        _MCAP_CACHE_KEY = (cache_path, None)
+        _MCAP_CACHE_MAP = {}
+        return {}
+    try:
+        mtime = os.path.getmtime(cache_path)
+        key = (cache_path, mtime)
+        if key == _MCAP_CACHE_KEY:
+            return _MCAP_CACHE_MAP
+        with open(cache_path, "r", encoding="utf-8") as f:
+            payload = json.load(f)
+        raw_data = payload.get("data", {}) if isinstance(payload, dict) else {}
+        mapping: Dict[str, Optional[float]] = {}
+        for tk, fc in raw_data.items():
+            if isinstance(fc, dict):
+                mapping[tk] = _finite_float(fc.get("market_cap"))
+        _MCAP_CACHE_KEY = key
+        _MCAP_CACHE_MAP = mapping
+        return _MCAP_CACHE_MAP
+    except Exception as e:
+        print(f"⚠️ [MARKET CAP LOAD ERROR] {e}")
+        return {}
+
+
+def _is_main_strategy_hit(hit: Dict) -> bool:
+    """Return True if a raw daily hit belongs to the Main Strategy (中短期リバウンド 80d/15d)."""
+    skey = (hit.get("strategy_key") or "").strip().lower()
+    if skey == "main":
+        return True
+    if skey == "short":
+        return False
+    sname = hit.get("strategy_name") or ""
+    if "中短期" in sname or "80d" in sname:
+        return True
+    hdays = _finite_float(hit.get("hold_days"))
+    return bool(hdays is not None and hdays >= 15)
 
 
 def get_jst_now() -> datetime.datetime:
@@ -258,14 +312,19 @@ def _aggregate_multi_hit_stocks(
     min_distinct_days: int = 2,
     auto_backfill: bool = True,
     sync_firestore: bool = True,
+    require_main: bool = True,
+    min_market_cap: Optional[float] = MIN_MARKET_CAP_JPY,
+    market_cap_map: Optional[Dict[str, Optional[float]]] = None,
 ) -> List[Dict]:
-    """Shared aggregator for multi-day sniper hits across an arbitrary list of trading days."""
+    """Shared aggregator for Qualified Signals across an arbitrary list of trading days."""
     history = load_daily_history(force_refresh_firestore=sync_firestore)
 
     if auto_backfill and trading_days:
         missing = [d for d in trading_days if d not in history]
         if missing:
             history = backfill_missing_days(missing, sync_firestore=sync_firestore)
+
+    mcap_lookup = market_cap_map if market_cap_map is not None else _load_market_cap_map()
 
     latest_day = trading_days[-1] if trading_days else ""
     by_ticker: Dict[str, Dict] = {}
@@ -280,7 +339,8 @@ def _aggregate_multi_hit_stocks(
             seen_today.setdefault(t, []).append(h)
 
         for t, h_list in seen_today.items():
-            primary = next((x for x in h_list if x.get("hold_days", 0) >= 15), h_list[0])
+            primary = next((x for x in h_list if _is_main_strategy_hit(x)), h_list[0])
+            day_has_main = any(_is_main_strategy_hit(x) for x in h_list)
             if t not in by_ticker:
                 by_ticker[t] = {
                     "ticker": t,
@@ -290,6 +350,7 @@ def _aggregate_multi_hit_stocks(
                     "pbr": primary.get("pbr"),
                     "hit_dates": [d_str],
                     "strategies": [x.get("strategy_name", "") for x in h_list],
+                    "has_main_strategy": day_has_main,
                     "hold_days": max(int(x.get("hold_days", 15)) for x in h_list),
                     "win_rate": primary.get("win_rate", 0.0),
                     "win_count": primary.get("win_count", 0),
@@ -299,6 +360,8 @@ def _aggregate_multi_hit_stocks(
             else:
                 rec = by_ticker[t]
                 rec["hit_dates"].append(d_str)
+                if day_has_main:
+                    rec["has_main_strategy"] = True
                 if primary.get("last_price") is not None:
                     rec["last_price"] = primary["last_price"]
                 if primary.get("pbr") is not None:
@@ -317,22 +380,47 @@ def _aggregate_multi_hit_stocks(
     multi_hits = []
     for rec in by_ticker.values():
         distinct_days = sorted(set(rec["hit_dates"]))
-        if len(distinct_days) >= min_distinct_days:
-            rec["hit_dates"] = distinct_days
-            rec["hit_days_count"] = len(distinct_days)
-            rec["is_hit_today"] = bool(latest_day and latest_day in distinct_days)
-            rec["is_new_today"] = bool(rec["is_hit_today"] and len(distinct_days) == min_distinct_days)
-            rec["is_upgraded_today"] = bool(rec["is_hit_today"] and len(distinct_days) > min_distinct_days)
-            # Refresh displayed price & PBR from latest split-adjusted screener cache if available
-            live_inf = cached_live_info.get(rec["ticker"])
-            if live_inf:
-                if live_inf.get("last_price") is not None:
-                    rec["last_price"] = float(live_inf["last_price"])
-                if live_inf.get("pbr") is not None:
-                    rec["pbr"] = round(float(live_inf["pbr"]), 2)
-            multi_hits.append(rec)
+        if len(distinct_days) < min_distinct_days:
+            continue
+        if require_main and not rec.get("has_main_strategy", False):
+            continue
+        tk = rec["ticker"]
+        raw_mcap = mcap_lookup.get(tk)
+        if raw_mcap is None:
+            alt_tk = tk[:-2] if tk.endswith(".T") else f"{tk}.T"
+            raw_mcap = mcap_lookup.get(alt_tk)
+        mcap = _finite_float(raw_mcap)
+        if min_market_cap is not None and (mcap is None or mcap < float(min_market_cap)):
+            continue
+        rec["market_cap"] = mcap
+        rec["hit_dates"] = distinct_days
+        rec["hit_days_count"] = len(distinct_days)
+        rec["is_hit_today"] = bool(latest_day and latest_day in distinct_days)
+        rec["is_new_today"] = bool(rec["is_hit_today"] and len(distinct_days) == min_distinct_days)
+        rec["is_upgraded_today"] = bool(rec["is_hit_today"] and len(distinct_days) > min_distinct_days)
+        # Refresh displayed price & PBR from latest split-adjusted screener cache if available
+        live_inf = cached_live_info.get(rec["ticker"])
+        if live_inf:
+            lp = _finite_float(live_inf.get("last_price"))
+            if lp is not None:
+                rec["last_price"] = lp
+            lpbr = _finite_float(live_inf.get("pbr"))
+            if lpbr is not None:
+                rec["pbr"] = round(lpbr, 2)
+        multi_hits.append(rec)
 
-    multi_hits.sort(key=lambda x: (-x["hit_days_count"], -int(x.get("is_hit_today", False)), -float(x.get("avg_ret", 0.0))))
+    def _pbr_sort_val(item: Dict) -> float:
+        p = _finite_float(item.get("pbr"))
+        return p if p is not None else float("inf")
+
+    multi_hits.sort(
+        key=lambda x: (
+            -x["hit_days_count"],
+            -int(x.get("is_hit_today", False)),
+            _pbr_sort_val(x),
+            x.get("ticker", ""),
+        )
+    )
     return multi_hits
 
 
@@ -342,9 +430,12 @@ def get_rolling_multi_hit_stocks(
     min_distinct_days: int = 2,
     auto_backfill: bool = True,
     sync_firestore: bool = True,
+    require_main: bool = True,
+    min_market_cap: Optional[float] = MIN_MARKET_CAP_JPY,
+    market_cap_map: Optional[Dict[str, Optional[float]]] = None,
 ) -> Dict:
     """
-    Aggregate stocks that hit on >= min_distinct_days distinct trading days
+    Aggregate Qualified Signals that hit on >= min_distinct_days distinct trading days
     within the rolling window_days TSE trading days ending on ref_date (inclusive if open).
     """
     trading_days = get_recent_trading_days(ref_date=ref_date, n_days=window_days)
@@ -353,6 +444,9 @@ def get_rolling_multi_hit_stocks(
         min_distinct_days=min_distinct_days,
         auto_backfill=auto_backfill,
         sync_firestore=sync_firestore,
+        require_main=require_main,
+        min_market_cap=min_market_cap,
+        market_cap_map=market_cap_map,
     )
     if trading_days:
         window_label = f"{trading_days[0][5:].replace('-', '/')}〜{trading_days[-1][5:].replace('-', '/')}"
@@ -375,10 +469,13 @@ def get_weekly_multi_hit_stocks(
     ref_date: Optional[datetime.date] = None,
     min_distinct_days: int = 2,
     auto_backfill: bool = True,
-    sync_firestore: bool = True
+    sync_firestore: bool = True,
+    require_main: bool = True,
+    min_market_cap: Optional[float] = MIN_MARKET_CAP_JPY,
+    market_cap_map: Optional[Dict[str, Optional[float]]] = None,
 ) -> Dict:
     """
-    Aggregate stocks that hit on >= min_distinct_days distinct trading days
+    Aggregate Qualified Signals that hit on >= min_distinct_days distinct trading days
     during the previous Monday-Friday week.
     """
     trading_days, prev_mon, prev_fri = get_previous_week_trading_days(ref_date)
@@ -387,6 +484,9 @@ def get_weekly_multi_hit_stocks(
         min_distinct_days=min_distinct_days,
         auto_backfill=auto_backfill,
         sync_firestore=sync_firestore,
+        require_main=require_main,
+        min_market_cap=min_market_cap,
+        market_cap_map=market_cap_map,
     )
     week_label = f"{prev_mon.strftime('%m/%d')}〜{prev_fri.strftime('%m/%d')}"
     return {
@@ -504,8 +604,8 @@ def build_daily_rolling_premium_msg(rolling_result: Dict, user_name: str = "会�
 
     msg = f"【ZenStock 毎日クオンツ厳選リスト】\n{user_name} 様\n\n"
     msg += f"集計期間: {window_label}（直近{trading_days_count}営業日 / 本日10:00分含む）\n"
-    msg += "条件: 直近5営業日の異なる2営業日以上でシグナル継続検知\n"
-    msg += "（東証プライム / PBR 1.0倍未満 / DTW動的時間伸縮判定）\n"
+    msg += "条件: 直近5営業日で異なる2営業日以上ヒット（中短期リバウンド必須）\n"
+    msg += "（東証プライム / PBR 1.0倍未満 / 時価総額300億円以上 / DTW判定）\n"
     msg += "─────────────────\n"
 
     if not stocks:
@@ -547,8 +647,9 @@ def build_daily_rolling_premium_msg(rolling_result: Dict, user_name: str = "会�
         msg += "\n[推奨売買ルール（全銘柄共通）]\n"
         msg += "・買い: 通知当日（10:00以降〜大引け）〜翌朝寄り\n"
         msg += "・利確目安: +6.0% 指値（保有中の同一銘柄は重複買いしない）\n"
-        msg += "・損切り目安: 終値 -25.0%（翌朝成行・パニック耐性重視）\n"
-        msg += "・3年検証: 勝率約89.4% / PF 約2.8 / 平均保有 約43日\n"
+        msg += "・損切り目安: 終値 -25.0% が2営業日連続で確定 → 翌朝成行（パニック底回避）\n"
+        msg += "・資金配分目安: 1銘柄＝投資資金の5%（最大20枠分散・少額は単元未満株活用推奨）\n"
+        msg += "・3年検証: 勝率約92.2% / PF 約3.7 / 平均保有 約45日\n"
         msg += "・資金枠を絞る場合は【🔥 特選】（3日以上ヒット）を優先\n"
 
     msg += "\nWebアプリ（チャート・過去検証）:\n"
@@ -564,7 +665,7 @@ def build_daily_rolling_free_msg(rolling_result: Dict, user_name: str = "会員"
 
     msg = f"【ZenStock 毎日クオンツ速報（無料版）】\n{user_name} 様\n\n"
     msg += f"集計期間: {window_label}（直近{trading_days_count}営業日 / 本日10:00分含む）\n"
-    msg += "条件: 直近5営業日の異なる2営業日以上で継続検知\n"
+    msg += "条件: 直近5営業日で異なる2営業日以上継続検知（PBR 1.0倍未満 / 中短期リバウンド必須 / 時価総額300億円以上）\n"
     msg += "─────────────────\n"
 
     if not stocks:
